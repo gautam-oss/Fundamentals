@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Module 4 - Advanced Data Structures</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <style>
+      body {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 40px 80px;
+        font-family: 'Arial', 'Helvetica', sans-serif;
+        color: #000000;
+        background-color: #ffffff;
+        line-height: 1.6;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        color: #2e4053;
+        margin-bottom: 0.5rem;
+        font-family: 'Arial', sans-serif;
+      }
+
+      h1 {
+        font-size: 24pt;
+        border-bottom: 3px solid #2e4053;
+        padding-bottom: 10px;
+        text-align: center;
+        margin-top: 0;
+        color: #1a5490;
+      }
+
+      h2 {
+        font-size: 16pt;
+        color: #1f618d;
+        margin-top: 30px;
+        border-bottom: 2px solid #d6dbdf;
+        padding-bottom: 5px;
+      }
+
+      h3 {
+        font-size: 13pt;
+        color: #283747;
+        margin-top: 20px;
+        font-weight: bold;
+      }
+
+      h4 {
+        font-size: 11pt;
+        color: #34495e;
+        margin-top: 15px;
+        font-weight: bold;
+      }
+
+      p, li {
+        font-size: 11pt;
+        text-align: justify;
+      }
+
+      ul, ol {
+        margin-bottom: 15px;
+        margin-left: 20px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      .box {
+        border: 2px solid #3498db;
+        padding: 15px;
+        margin: 15px 0;
+        background-color: #ebf5fb;
+        border-radius: 5px;
+      }
+
+      .box-practice {
+        border: 2px solid #16a085;
+        background-color: #e8f8f5;
+      }
+
+      .box-example {
+        border: 2px solid #9b59b6;
+        background-color: #f4ecf7;
+      }
+
+      .box-remember {
+        border: 2px solid #e67e22;
+        background-color: #fef5e7;
+      }
+
+      .box-warning {
+        border: 2px solid #e74c3c;
+        background-color: #fadbd8;
+      }
+
+      .box-title {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 10px;
+        font-size: 11pt;
+        color: #2c3e50;
+      }
+
+      pre {
+        background-color: #f4f6f7;
+        border: 1px solid #d5d8dc;
+        padding: 12px;
+        font-family: 'Consolas', 'Courier New', monospace;
+        font-size: 10pt;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        border-radius: 4px;
+        margin: 10px 0;
+      }
+
+      code {
+        font-family: 'Consolas', 'Courier New', monospace;
+        background-color: #f4f6f7;
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-size: 10pt;
+        color: #c0392b;
+      }
+
+      .icon {
+        font-family: 'Segoe UI Emoji', sans-serif;
+        margin-right: 5px;
+      }
+
+      .meta-header {
+        text-align: center;
+        font-size: 12pt;
+        color: #566573;
+        margin-bottom: 40px;
+        font-style: italic;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        font-size: 10pt;
+      }
+
+      th, td {
+        border: 1px solid #000;
+        padding: 10px;
+        text-align: left;
+      }
+
+      th {
+        background-color: #3498db;
+        color: white;
+        font-weight: bold;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f2f2f2;
+      }
+
+      .summary-box {
+        border: 3px solid #2c3e50;
+        background-color: #ecf0f1;
+        padding: 20px;
+        margin: 30px 0;
+      }
+
+      .complexity-table {
+        font-size: 9pt;
+      }
+
+      .complexity-table th {
+        background-color: #2c3e50;
+      }
+    </style>
+</head>
+<body>
+    <h1>🌲 Python Module 4: Advanced Data Structures</h1>
+    <div class="meta-header">Trees · Heaps · Graphs · Hash Tables · Advanced DSA Concepts</div>
+
+    <div class="box box-remember">
+      <span class="box-title">📋 Module Overview</span>
+      <p><strong>Prerequisites:</strong> Completion of Module 3 (Linear Data Structures)</p>
+      <p><strong>Goal:</strong> Master non-linear and advanced data structures for complex problem-solving</p>
+      <p><strong>What You'll Learn:</strong></p>
+      <ul>
+        <li>Binary Trees, Binary Search Trees (BST), and AVL Trees</li>
+        <li>Heaps and Priority Queues</li>
+        <li>Graphs (representation, traversal, algorithms)</li>
+        <li>Hash Tables and Hash Maps</li>
+        <li>Tries (Prefix Trees)</li>
+        <li>Advanced operations and real-world applications</li>
+      </ul>
+    </div>
+
+    <!-- Part 1: Trees -->
+    <h2><span class="icon">🌳</span>Part 1: Trees - Hierarchical Data Structures</h2>
+
+    <h3>What is a Tree?</h3>
+    <p>
+      A tree is a hierarchical data structure consisting of nodes connected by edges. It has a root node at the top, and every other node has exactly one parent (except the root). Trees are used to represent hierarchical relationships.
+    </p>
+
+    <div class="box box-example">
+      <span class="box-title">💡 Tree Terminology</span>
+      <ul>
+        <li><strong>Root:</strong> The topmost node with no parent</li>
+        <li><strong>Parent:</strong> A node that has children</li>
+        <li><strong>Child:</strong> A node that has a parent</li>
+        <li><strong>Leaf:</strong> A node with no children</li>
+        <li><strong>Siblings:</strong> Nodes that share the same parent</li>
+        <li><strong>Height:</strong> Length of longest path from node to leaf</li>
+        <li><strong>Depth:</strong> Length of path from root to node</li>
+        <li><strong>Level:</strong> Depth + 1 (root is at level 1)</li>
+        <li><strong>Subtree:</strong> A tree formed by a node and its descendants</li>
+      </ul>
+      <pre>Example Tree Structure:
+        1          ← Root (height: 2, depth: 0, level: 1)
+       / \
+      2   3        ← Children of 1 (height: 1, depth: 1, level: 2)
+     / \   \
+    4   5   6      ← Leaves (height: 0, depth: 2, level: 3)</pre>
+    </div>
+
+    <h3>Binary Tree Implementation</h3>
+    <p>A binary tree is a tree where each node has at most two children (left and right).</p>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Binary Tree Node and Basic Operations</span>
+      <pre>class TreeNode:
+    """Node for binary tree"""
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
+
+class BinaryTree:
+    """Binary tree implementation"""
+    
+    def __init__(self, root_value=None):
+        self.root = TreeNode(root_value) if root_value is not None else None
+    
+    def height(self, node):
+        """Calculate height of tree - O(n)"""
+        if node is None:
+            return -1  # Height of empty tree is -1
+        return 1 + max(self.height(node.left), self.height(node.right))
+    
+    def size(self, node):
+        """Count total number of nodes - O(n)"""
+        if node is None:
+            return 0
+        return 1 + self.size(node.left) + self.size(node.right)
+    
+    def count_leaves(self, node):
+        """Count leaf nodes - O(n)"""
+        if node is None:
+            return 0
+        if node.left is None and node.right is None:
+            return 1
+        return self.count_leaves(node.left) + self.count_leaves(node.right)
+    
+    def is_balanced(self, node):
+        """Check if tree is balanced - O(n)"""
+        if node is None:
+            return True
+        
+        left_height = self.height(node.left)
+        right_height = self.height(node.right)
+        
+        if abs(left_height - right_height) > 1:
+            return False
+        
+        return self.is_balanced(node.left) and self.is_balanced(node.right)
+
+# Creating a binary tree
+#       1
+#      / \
+#     2   3
+#    / \
+#   4   5
+tree = BinaryTree(1)
+tree.root.left = TreeNode(2)
+tree.root.right = TreeNode(3)
+tree.root.left.left = TreeNode(4)
+tree.root.left.right = TreeNode(5)
+
+print(f"Height: {tree.height(tree.root)}")           # 2
+print(f"Size: {tree.size(tree.root)}")               # 5
+print(f"Leaves: {tree.count_leaves(tree.root)}")     # 3
+print(f"Balanced: {tree.is_balanced(tree.root)}")    # False</pre>
+    </div>
+
+    <h3>Tree Traversals</h3>
+    <p>There are multiple ways to visit all nodes in a tree. The order matters!</p>
+
+    <div class="box box-example">
+      <span class="box-title">📝 Tree Traversal Methods</span>
+      <pre>class BinaryTree:
+    # ... previous code ...
+    
+    def inorder(self, node, result=None):
+        """Left → Root → Right - O(n)"""
+        if result is None:
+            result = []
+        
+        if node:
+            self.inorder(node.left, result)
+            result.append(node.value)
+            self.inorder(node.right, result)
+        
+        return result
+    
+    def preorder(self, node, result=None):
+        """Root → Left → Right - O(n)"""
+        if result is None:
+            result = []
+        
+        if node:
+            result.append(node.value)
+            self.preorder(node.left, result)
+            self.preorder(node.right, result)
+        
+        return result
+    
+    def postorder(self, node, result=None):
+        """Left → Right → Root - O(n)"""
+        if result is None:
+            result = []
+        
+        if node:
+            self.postorder(node.left, result)
+            self.postorder(node.right, result)
+            result.append(node.value)
+        
+        return result
+    
+    def level_order(self):
+        """Level by level (BFS) - O(n)"""
+        if not self.root:
+            return []
+        
+        from collections import deque
+        result = []
+        queue = deque([self.root])
+        
+        while queue:
+            node = queue.popleft()
+            result.append(node.value)
+            
+            if node.left:
+                queue.append(node.left)
+            if node.right:
+                queue.append(node.right)
+        
+        return result
+
+# Using the tree from before:
+#       1
+#      / \
+#     2   3
+#    / \
+#   4   5
+
+print(tree.inorder(tree.root))      # [4, 2, 5, 1, 3]
+print(tree.preorder(tree.root))     # [1, 2, 4, 5, 3]
+print(tree.postorder(tree.root))    # [4, 5, 2, 3, 1]
+print(tree.level_order())           # [1, 2, 3, 4, 5]</pre>
+    </div>
+
+    <h3>Binary Search Tree (BST)</h3>
+    <p>A BST is a binary tree where for each node: all values in the left subtree are smaller, and all values in the right subtree are larger.</p>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Binary Search Tree Implementation</span>
+      <pre>class BST:
+    """Binary Search Tree implementation"""
+    
+    def __init__(self):
+        self.root = None
+    
+    def insert(self, value):
+        """Insert value into BST - O(log n) average, O(n) worst"""
+        self.root = self._insert_recursive(self.root, value)
+    
+    def _insert_recursive(self, node, value):
+        """Helper method for insertion"""
+        if node is None:
+            return TreeNode(value)
+        
+        if value < node.value:
+            node.left = self._insert_recursive(node.left, value)
+        elif value > node.value:
+            node.right = self._insert_recursive(node.right, value)
+        # If equal, we don't insert (no duplicates)
+        
+        return node
+    
+    def search(self, value):
+        """Search for value - O(log n) average, O(n) worst"""
+        return self._search_recursive(self.root, value)
+    
+    def _search_recursive(self, node, value):
+        """Helper method for search"""
+        if node is None:
+            return False
+        
+        if value == node.value:
+            return True
+        elif value < node.value:
+            return self._search_recursive(node.left, value)
+        else:
+            return self._search_recursive(node.right, value)
+    
+    def find_min(self, node=None):
+        """Find minimum value - O(log n) average"""
+        if node is None:
+            node = self.root
+        
+        while node.left:
+            node = node.left
+        return node.value
+    
+    def find_max(self, node=None):
+        """Find maximum value - O(log n) average"""
+        if node is None:
+            node = self.root
+        
+        while node.right:
+            node = node.right
+        return node.value
+    
+    def delete(self, value):
+        """Delete value from BST - O(log n) average"""
+        self.root = self._delete_recursive(self.root, value)
+    
+    def _delete_recursive(self, node, value):
+        """Helper method for deletion"""
+        if node is None:
+            return None
+        
+        if value < node.value:
+            node.left = self._delete_recursive(node.left, value)
+        elif value > node.value:
+            node.right = self._delete_recursive(node.right, value)
+        else:
+            # Found the node to delete
+            
+            # Case 1: Leaf node
+            if node.left is None and node.right is None:
+                return None
+            
+            # Case 2: One child
+            if node.left is None:
+                return node.right
+            if node.right is None:
+                return node.left
+            
+            # Case 3: Two children
+            # Find inorder successor (min value in right subtree)
+            min_value = self.find_min(node.right)
+            node.value = min_value
+            node.right = self._delete_recursive(node.right, min_value)
+        
+        return node
+    
+    def inorder(self):
+        """Returns sorted array (inorder traversal of BST)"""
+        result = []
+        self._inorder_recursive(self.root, result)
+        return result
+    
+    def _inorder_recursive(self, node, result):
+        if node:
+            self._inorder_recursive(node.left, result)
+            result.append(node.value)
+            self._inorder_recursive(node.right, result)
+
+# Usage
+bst = BST()
+for value in [50, 30, 70, 20, 40, 60, 80]:
+    bst.insert(value)
+
+#       50
+#      /  \
+#    30    70
+#   / \    / \
+#  20 40  60 80
+
+print(bst.search(40))      # True
+print(bst.search(100))     # False
+print(bst.find_min())      # 20
+print(bst.find_max())      # 80
+print(bst.inorder())       # [20, 30, 40, 50, 60, 70, 80]
+
+bst.delete(30)
+print(bst.inorder())       # [20, 40, 50, 60, 70, 80]</pre>
+    </div>
+
+    <h3>AVL Tree (Self-Balancing BST)</h3>
+    <p>An AVL tree is a self-balancing BST where the height difference between left and right subtrees is at most 1.</p>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 AVL Tree with Rotations</span>
+      <pre>class AVLNode:
+    """Node for AVL tree with height tracking"""
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
+        self.height = 1
+
+class AVLTree:
+    """Self-balancing BST using AVL algorithm"""
+    
+    def __init__(self):
+        self.root = None
+    
+    def height(self, node):
+        """Get height of node"""
+        return node.height if node else 0
+    
+    def balance_factor(self, node):
+        """Calculate balance factor (left height - right height)"""
+        if not node:
+            return 0
+        return self.height(node.left) - self.height(node.right)
+    
+    def update_height(self, node):
+        """Update height based on children"""
+        if node:
+            node.height = 1 + max(self.height(node.left), self.height(node.right))
+    
+    def rotate_right(self, z):
+        """Right rotation - O(1)"""
+        y = z.left
+        T3 = y.right
+        
+        # Perform rotation
+        y.right = z
+        z.left = T3
+        
+        # Update heights
+        self.update_height(z)
+        self.update_height(y)
+        
+        return y
+    
+    def rotate_left(self, z):
+        """Left rotation - O(1)"""
+        y = z.right
+        T2 = y.left
+        
+        # Perform rotation
+        y.left = z
+        z.right = T2
+        
+        # Update heights
+        self.update_height(z)
+        self.update_height(y)
+        
+        return y
+    
+    def insert(self, value):
+        """Insert and balance - O(log n)"""
+        self.root = self._insert_recursive(self.root, value)
+    
+    def _insert_recursive(self, node, value):
+        """Helper for insertion with balancing"""
+        # Standard BST insertion
+        if not node:
+            return AVLNode(value)
+        
+        if value < node.value:
+            node.left = self._insert_recursive(node.left, value)
+        elif value > node.value:
+            node.right = self._insert_recursive(node.right, value)
+        else:
+            return node  # No duplicates
+        
+        # Update height
+        self.update_height(node)
+        
+        # Get balance factor
+        balance = self.balance_factor(node)
+        
+        # Left-Left Case
+        if balance > 1 and value < node.left.value:
+            return self.rotate_right(node)
+        
+        # Right-Right Case
+        if balance < -1 and value > node.right.value:
+            return self.rotate_left(node)
+        
+        # Left-Right Case
+        if balance > 1 and value > node.left.value:
+            node.left = self.rotate_left(node.left)
+            return self.rotate_right(node)
+        
+        # Right-Left Case
+        if balance < -1 and value < node.right.value:
+            node.right = self.rotate_right(node.right)
+            return self.rotate_left(node)
+        
+        return node
+    
+    def inorder(self):
+        """Inorder traversal"""
+        result = []
+        self._inorder_recursive(self.root, result)
+        return result
+    
+    def _inorder_recursive(self, node, result):
+        if node:
+            self._inorder_recursive(node.left, result)
+            result.append(node.value)
+            self._inorder_recursive(node.right, result)
+
+# Usage - AVL tree stays balanced automatically
+avl = AVLTree()
+for value in [10, 20, 30, 40, 50, 25]:
+    avl.insert(value)
+
+print(avl.inorder())  # [10, 20, 25, 30, 40, 50]
+# Tree is automatically balanced after each insertion</pre>
+    </div>
+
+    <div class="box box-practice">
+      <span class="box-title">✅ Tree Practice Problems</span>
+      <ol>
+        <li>Find the lowest common ancestor (LCA) of two nodes in a BST</li>
+        <li>Convert a sorted array to a balanced BST</li>
+        <li>Check if two trees are identical</li>
+        <li>Find the maximum path sum in a binary tree</li>
+        <li>Serialize and deserialize a binary tree</li>
+        <li>Find kth smallest element in BST</li>
+        <li>Validate if a tree is a valid BST</li>
+      </ol>
+    </div>
+
+    <!-- Part 2: Heaps -->
+    <h2><span class="icon">⛰️</span>Part 2: Heaps and Priority Queues</h2>
+
+    <h3>What is a Heap?</h3>
+    <p>
+      A heap is a complete binary tree that satisfies the heap property. In a <strong>max-heap</strong>, every parent is greater than or equal to its children. In a <strong>min-heap</strong>, every parent is less than or equal to its children.
+    </p>
+
+    <div class="box box-example">
+      <span class="box-title">💡 Heap Properties</span>
+      <ul>
+        <li><strong>Complete Binary Tree:</strong> All levels are filled except possibly the last, which is filled from left to right</li>
+        <li><strong>Heap Property:</strong> Parent ≥ children (max-heap) or Parent ≤ children (min-heap)</li>
+        <li><strong>Array Representation:</strong> Can be efficiently stored in an array</li>
+        <li><strong>Index Formulas:</strong>
+          <ul>
+            <li>Parent of node at index i: (i-1)//2</li>
+            <li>Left child of node at index i: 2*i + 1</li>
+            <li>Right child of node at index i: 2*i + 2</li>
+          </ul>
+        </li>
+      </ul>
+      <pre>Max-Heap Example:
+       90
+      /  \
+    70    80
+   / \    /
+  50 60  40
+
+Array: [90, 70, 80, 50, 60, 40]
+Index:  0   1   2   3   4   5</pre>
+    </div>
+
+    <h3>Min-Heap Implementation</h3>
+    <div class="box box-example">
+      <span class="box-title">🔧 Complete Min-Heap Implementation</span>
+      <pre>class MinHeap:
+    """Min-heap implementation using array"""
+    
+    def __init__(self):
+        self.heap = []
+    
+    def parent(self, i):
+        """Get parent index"""
+        return (i - 1) // 2
+    
+    def left_child(self, i):
+        """Get left child index"""
+        return 2 * i + 1
+    
+    def right_child(self, i):
+        """Get right child index"""
+        return 2 * i + 2
+    
+    def swap(self, i, j):
+        """Swap elements at indices i and j"""
+        self.heap[i], self.heap[j] = self.heap[j], self.heap[i]
+    
+    def insert(self, value):
+        """Insert value into heap - O(log n)"""
+        # Add to end
+        self.heap.append(value)
+        
+        # Bubble up to maintain heap property
+        self._bubble_up(len(self.heap) - 1)
+    
+    def _bubble_up(self, i):
+        """Move element up until heap property is satisfied"""
+        parent = self.parent(i)
+        
+        # If not at root and parent is greater, swap
+        if i > 0 and self.heap[i] < self.heap[parent]:
+            self.swap(i, parent)
+            self._bubble_up(parent)
+    
+    def extract_min(self):
+        """Remove and return minimum element - O(log n)"""
+        if not self.heap:
+            raise IndexError("Heap is empty")
+        
+        if len(self.heap) == 1:
+            return self.heap.pop()
+        
+        # Store min value
+        min_value = self.heap[0]
+        
+        # Move last element to root
+        self.heap[0] = self.heap.pop()
+        
+        # Bubble down to maintain heap property
+        self._bubble_down(0)
+        
+        return min_value
+    
+    def _bubble_down(self, i):
+        """Move element down until heap property is satisfied"""
+        min_index = i
+        left = self.left_child(i)
+        right = self.right_child(i)
+        
+        # Find smallest among node, left child, right child
+        if left < len(self.heap) and self.heap[left] < self.heap[min_index]:
+            min_index = left
+        
+        if right < len(self.heap) and self.heap[right] < self.heap[min_index]:
+            min_index = right
+        
+        # If smallest is not current node, swap and continue
+        if min_index != i:
+            self.swap(i, min_index)
+            self._bubble_down(min_index)
+    
+    def peek(self):
+        """Get minimum without removing - O(1)"""
+        if not self.heap:
+            raise IndexError("Heap is empty")
+        return self.heap[0]
+    
+    def size(self):
+        """Get number of elements - O(1)"""
+        return len(self.heap)
+    
+    def is_empty(self):
+        """Check if heap is empty - O(1)"""
+        return len(self.heap) == 0
+    
+    def heapify(self, arr):
+        """Build heap from array - O(n)"""
+        self.heap = arr.copy()
+        
+        # Start from last non-leaf node and bubble down
+        for i in range(len(self.heap) // 2 - 1, -1, -1):
+            self._bubble_down(i)
+
+# Usage
+heap = MinHeap()
+for value in [50, 30, 70, 20, 40, 60, 80]:
+    heap.insert(value)
+
+print(heap.heap)              # [20, 30, 60, 50, 40, 70, 80]
+print(heap.extract_min())     # 20
+print(heap.extract_min())     # 30
+print(heap.peek())            # 40
+
+# Build heap from array
+heap2 = MinHeap()
+heap2.heapify([50, 30, 70, 20, 40])
+print(heap2.heap)             # [20, 30, 70, 50, 40]</pre>
+    </div>
+
+    <h3>Using Python's heapq Module</h3>
+    <div class="box box-example">
+      <span class="box-title">🔧 Python's Built-in Heap (heapq)</span>
+      <pre>import heapq
+
+# Python's heapq provides min-heap by default
+heap = []
+
+# Insert elements - O(log n)
+heapq.heappush(heap, 50)
+heapq.heappush(heap, 30)
+heapq.heappush(heap, 70)
+heapq.heappush(heap, 20)
+
+print(heap)                   # [20, 30, 70, 50]
+
+# Extract minimum - O(log n)
+min_val = heapq.heappop(heap)
+print(min_val)                # 20
+
+# Peek at minimum - O(1)
+print(heap[0])                # 30
+
+# Convert list to heap in-place - O(n)
+nums = [50, 30, 70, 20, 40]
+heapq.heapify(nums)
+print(nums)                   # [20, 30, 70, 50, 40]
+
+# Get n largest elements - O(n log k)
+data = [1, 5, 2, 8, 3, 9, 4]
+largest_3 = heapq.nlargest(3, data)
+print(largest_3)              # [9, 8, 5]
+
+# Get n smallest elements - O(n log k)
+smallest_3 = heapq.nsmallest(3, data)
+print(smallest_3)             # [1, 2, 3]
+
+# For max-heap, negate values
+max_heap = []
+for val in [50, 30, 70, 20]:
+    heapq.heappush(max_heap, -val)
+
+max_val = -heapq.heappop(max_heap)
+print(max_val)                # 70 (maximum)</pre>
+    </div>
+
+    <h3>Heap Applications</h3>
+    <div class="box box-example">
+      <span class="box-title">🎯 Common Heap Use Cases</span>
+      
+      <h4>1. Kth Largest Element</h4>
+      <pre>import heapq
+
+def find_kth_largest(nums, k):
+    """Find kth largest element - O(n log k)"""
+    # Use min-heap of size k
+    heap = nums[:k]
+    heapq.heapify(heap)
+    
+    for num in nums[k:]:
+        if num > heap[0]:
+            heapq.heapreplace(heap, num)
+    
+    return heap[0]
+
+print(find_kth_largest([3, 2, 1, 5, 6, 4], 2))  # 5</pre>
+
+      <h4>2. Merge K Sorted Lists</h4>
+      <pre>import heapq
+
+def merge_k_sorted_lists(lists):
+    """Merge k sorted lists - O(n log k)"""
+    heap = []
+    result = []
+    
+    # Add first element from each list
+    for i, lst in enumerate(lists):
+        if lst:
+            heapq.heappush(heap, (lst[0], i, 0))
+    
+    while heap:
+        val, list_idx, element_idx = heapq.heappop(heap)
+        result.append(val)
+        
+        # Add next element from same list
+        if element_idx + 1 < len(lists[list_idx]):
+            next_val = lists[list_idx][element_idx + 1]
+            heapq.heappush(heap, (next_val, list_idx, element_idx + 1))
+    
+    return result
+
+lists = [[1, 4, 5], [1, 3, 4], [2, 6]]
+print(merge_k_sorted_lists(lists))  # [1, 1, 2, 3, 4, 4, 5, 6]</pre>
+
+      <h4>3. Task Scheduler with Priorities</h4>
+      <pre>import heapq
+
+class TaskScheduler:
+    """Schedule tasks by priority using heap"""
+    
+    def __init__(self):
+        self.heap = []
+        self.counter = 0
+    
+    def add_task(self, task, priority):
+        """Add task with priority (lower number = higher priority)"""
+        heapq.heappush(self.heap, (priority, self.counter, task))
+        self.counter += 1
+    
+    def get_next_task(self):
+        """Get highest priority task"""
+        if not self.heap:
+            return None
+        priority, _, task = heapq.heappop(self.heap)
+        return task
+
+scheduler = TaskScheduler()
+scheduler.add_task("Email", 2)
+scheduler.add_task("Meeting", 1)
+scheduler.add_task("Report", 3)
+
+print(scheduler.get_next_task())  # Meeting (priority 1)
+print(scheduler.get_next_task())  # Email (priority 2)</pre>
+    </div>
+
+    <div class="box box-practice">
+      <span class="box-title">✅ Heap Practice Problems</span>
+      <ol>
+        <li>Implement a max-heap from scratch</li>
+        <li>Find median from a data stream (use two heaps)</li>
+        <li>Sort a nearly sorted (k-sorted) array</li>
+        <li>Find k pairs with smallest sums</li>
+        <li>Implement a heap sort algorithm</li>
+        <li>Top K frequent elements in an array</li>
+      </ol>
+    </div>
+
+    <!-- Part 3: Graphs -->
+    <h2><span class="icon">🕸️</span>Part 3: Graphs</h2>
+
+    <h3>What is a Graph?</h3>
+    <p>
+      A graph is a collection of nodes (vertices) connected by edges. Graphs can represent networks, relationships, maps, and many real-world scenarios.
+    </p>
+
+    <div class="box box-example">
+      <span class="box-title">💡 Graph Terminology</span>
+      <ul>
+        <li><strong>Vertex/Node:</strong> A point in the graph</li>
+        <li><strong>Edge:</strong> A connection between two vertices</li>
+        <li><strong>Directed Graph:</strong> Edges have direction (one-way)</li>
+        <li><strong>Undirected Graph:</strong> Edges have no direction (two-way)</li>
+        <li><strong>Weighted Graph:</strong> Edges have weights/costs</li>
+        <li><strong>Degree:</strong> Number of edges connected to a vertex</li>
+        <li><strong>Path:</strong> Sequence of vertices connected by edges</li>
+        <li><strong>Cycle:</strong> Path that starts and ends at the same vertex</li>
+        <li><strong>Connected Graph:</strong> Path exists between any two vertices</li>
+      </ul>
+    </div>
+
+    <h3>Graph Representations</h3>
+    <div class="box box-example">
+      <span class="box-title">🔧 Adjacency List Representation</span>
+      <pre>class Graph:
+    """Graph using adjacency list (most common)"""
+    
+    def __init__(self, directed=False):
+        self.graph = {}
+        self.directed = directed
+    
+    def add_vertex(self, vertex):
+        """Add a vertex - O(1)"""
+        if vertex not in self.graph:
+            self.graph[vertex] = []
+    
+    def add_edge(self, v1, v2, weight=1):
+        """Add an edge - O(1)"""
+        # Add vertices if they don't exist
+        self.add_vertex(v1)
+        self.add_vertex(v2)
+        
+        # Add edge from v1 to v2
+        self.graph[v1].append((v2, weight))
+        
+        # If undirected, add edge from v2 to v1
+        if not self.directed:
+            self.graph[v2].append((v1, weight))
+    
+    def get_neighbors(self, vertex):
+        """Get all neighbors of a vertex - O(1)"""
+        return self.graph.get(vertex, [])
+    
+    def has_edge(self, v1, v2):
+        """Check if edge exists - O(degree)"""
+        if v1 not in self.graph:
+            return False
+        return any(neighbor == v2 for neighbor, _ in self.graph[v1])
+    
+    def remove_edge(self, v1, v2):
+        """Remove an edge - O(degree)"""
+        if v1 in self.graph:
+            self.graph[v1] = [(v, w) for v, w in self.graph[v1] if v != v2]
+        
+        if not self.directed and v2 in self.graph:
+            self.graph[v2] = [(v, w) for v, w in self.graph[v2] if v != v1]
+    
+    def __str__(self):
+        """String representation"""
+        result = []
+        for vertex in self.graph:
+            neighbors = [f"{v}({w})" for v, w in self.graph[vertex]]
+            result.append(f"{vertex}: {', '.join(neighbors)}")
+        return '\n'.join(result)
+
+# Usage - Undirected graph
+g = Graph()
+g.add_edge('A', 'B')
+g.add_edge('A', 'C')
+g.add_edge('B', 'D')
+g.add_edge('C', 'D')
+g.add_edge('D', 'E')
+
+print(g)
+# A: B(1), C(1)
+# B: A(1), D(1)
+# C: A(1), D(1)
+# D: B(1), C(1), E(1)
+# E: D(1)</pre>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Adjacency Matrix Representation</span>
+      <pre>class GraphMatrix:
+    """Graph using adjacency matrix (better for dense graphs)"""
+    
+    def __init__(self, num_vertices, directed=False):
+        self.num_vertices = num_vertices
+        self.directed = directed
+        # Initialize matrix with infinity (no edge)
+        self.matrix = [[float('inf')] * num_vertices 
+                      for _ in range(num_vertices)]
+        
+        # Distance from vertex to itself is 0
+        for i in range(num_vertices):
+            self.matrix[i][i] = 0
+    
+    def add_edge(self, v1, v2, weight=1):
+        """Add an edge - O(1)"""
+        self.matrix[v1][v2] = weight
+        if not self.directed:
+            self.matrix[v2][v1] = weight
+    
+    def has_edge(self, v1, v2):
+        """Check if edge exists - O(1)"""
+        return self.matrix[v1][v2] != float('inf')
+    
+    def get_neighbors(self, vertex):
+        """Get all neighbors - O(V)"""
+        neighbors = []
+        for i in range(self.num_vertices):
+            if self.matrix[vertex][i] != float('inf') and i != vertex:
+                neighbors.append((i, self.matrix[vertex][i]))
+        return neighbors
+    
+    def print_matrix(self):
+        """Display matrix"""
+        for row in self.matrix:
+            print([w if w != float('inf') else '∞' for w in row])
+
+# Usage
+gm = GraphMatrix(5)
+gm.add_edge(0, 1, 5)
+gm.add_edge(0, 2, 3)
+gm.add_edge(1, 3, 2)
+gm.print_matrix()</pre>
+    </div>
+
+    <h3>Graph Traversals</h3>
+    <div class="box box-example">
+      <span class="box-title">🔧 BFS and DFS Implementations</span>
+      <pre>from collections import deque
+
+class Graph:
+    # ... previous Graph code ...
+    
+    def bfs(self, start):
+        """Breadth-First Search - O(V + E)"""
+        visited = set()
+        queue = deque([start])
+        visited.add(start)
+        result = []
+        
+        while queue:
+            vertex = queue.popleft()
+            result.append(vertex)
+            
+            # Visit all unvisited neighbors
+            for neighbor, _ in self.graph.get(vertex, []):
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    queue.append(neighbor)
+        
+        return result
+    
+    def dfs(self, start):
+        """Depth-First Search (iterative) - O(V + E)"""
+        visited = set()
+        stack = [start]
+        result = []
+        
+        while stack:
+            vertex = stack.pop()
+            
+            if vertex not in visited:
+                visited.add(vertex)
+                result.append(vertex)
+                
+                # Add unvisited neighbors to stack
+                for neighbor, _ in self.graph.get(vertex, []):
+                    if neighbor not in visited:
+                        stack.append(neighbor)
+        
+        return result
+    
+    def dfs_recursive(self, start, visited=None, result=None):
+        """Depth-First Search (recursive) - O(V + E)"""
+        if visited is None:
+            visited = set()
+            result = []
+        
+        visited.add(start)
+        result.append(start)
+        
+        for neighbor, _ in self.graph.get(start, []):
+            if neighbor not in visited:
+                self.dfs_recursive(neighbor, visited, result)
+        
+        return result
+    
+    def has_path(self, start, end):
+        """Check if path exists between two vertices - O(V + E)"""
+        if start == end:
+            return True
+        
+        visited = set()
+        queue = deque([start])
+        visited.add(start)
+        
+        while queue:
+            vertex = queue.popleft()
+            
+            if vertex == end:
+                return True
+            
+            for neighbor, _ in self.graph.get(vertex, []):
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    queue.append(neighbor)
+        
+        return False
+    
+    def find_all_paths(self, start, end, path=None):
+        """Find all paths between two vertices"""
+        if path is None:
+            path = []
+        
+        path = path + [start]
+        
+        if start == end:
+            return [path]
+        
+        if start not in self.graph:
+            return []
+        
+        paths = []
+        for neighbor, _ in self.graph[start]:
+            if neighbor not in path:  # Avoid cycles
+                new_paths = self.find_all_paths(neighbor, end, path)
+                paths.extend(new_paths)
+        
+        return paths
+
+# Usage
+g = Graph()
+g.add_edge('A', 'B')
+g.add_edge('A', 'C')
+g.add_edge('B', 'D')
+g.add_edge('C', 'D')
+g.add_edge('D', 'E')
+
+print("BFS:", g.bfs('A'))              # ['A', 'B', 'C', 'D', 'E']
+print("DFS:", g.dfs('A'))              # ['A', 'C', 'D', 'E', 'B']
+print("Has path A→E:", g.has_path('A', 'E'))  # True
+print("All paths A→E:", g.find_all_paths('A', 'E'))</pre>
+    </div>
+
+    <h3>Graph Algorithms</h3>
+    <div class="box box-example">
+      <span class="box-title">🎯 Important Graph Algorithms</span>
+      
+      <h4>1. Detect Cycle (Undirected Graph)</h4>
+      <pre>def has_cycle(self):
+    """Detect cycle using DFS - O(V + E)"""
+    visited = set()
+    
+    def dfs_cycle(vertex, parent):
+        visited.add(vertex)
+        
+        for neighbor, _ in self.graph.get(vertex, []):
+            if neighbor not in visited:
+                if dfs_cycle(neighbor, vertex):
+                    return True
+            elif neighbor != parent:
+                # Visited neighbor that's not parent = cycle
+                return True
+        
+        return False
+    
+    # Check all components
+    for vertex in self.graph:
+        if vertex not in visited:
+            if dfs_cycle(vertex, None):
+                return True
+    
+    return False</pre>
+
+      <h4>2. Topological Sort (DAG)</h4>
+      <pre>def topological_sort(self):
+    """Topological sort using DFS - O(V + E)"""
+    if not self.directed:
+        return None
+    
+    visited = set()
+    stack = []
+    
+    def dfs_topo(vertex):
+        visited.add(vertex)
+        
+        for neighbor, _ in self.graph.get(vertex, []):
+            if neighbor not in visited:
+                dfs_topo(neighbor)
+        
+        stack.append(vertex)
+    
+    # Visit all vertices
+    for vertex in self.graph:
+        if vertex not in visited:
+            dfs_topo(vertex)
+    
+    return stack[::-1]  # Reverse</pre>
+
+      <h4>3. Dijkstra's Shortest Path</h4>
+      <pre>import heapq
+
+def dijkstra(self, start):
+    """Find shortest paths from start - O((V + E) log V)"""
+    distances = {vertex: float('inf') for vertex in self.graph}
+    distances[start] = 0
+    
+    # Priority queue: (distance, vertex)
+    pq = [(0, start)]
+    visited = set()
+    
+    while pq:
+        current_dist, current = heapq.heappop(pq)
+        
+        if current in visited:
+            continue
+        
+        visited.add(current)
+        
+        for neighbor, weight in self.graph.get(current, []):
+            distance = current_dist + weight
+            
+            if distance < distances[neighbor]:
+                distances[neighbor] = distance
+                heapq.heappush(pq, (distance, neighbor))
+    
+    return distances
+
+# Usage
+g = Graph(directed=True)
+g.add_edge('A', 'B', 4)
+g.add_edge('A', 'C', 2)
+g.add_edge('B', 'D', 3)
+g.add_edge('C', 'D', 1)
+g.add_edge('C', 'B', 1)
+g.add_edge('D', 'E', 2)
+
+distances = g.dijkstra('A')
+print(distances)  # {'A': 0, 'C': 2, 'B': 3, 'D': 3, 'E': 5}</pre>
+
+      <h4>4. Check if Bipartite</h4>
+      <pre>def is_bipartite(self):
+    """Check if graph is bipartite using BFS - O(V + E)"""
+    from collections import deque
+    
+    color = {}
+    
+    for start in self.graph:
+        if start in color:
+            continue
+        
+        queue = deque([start])
+        color[start] = 0
+        
+        while queue:
+            vertex = queue.popleft()
+            
+            for neighbor, _ in self.graph.get(vertex, []):
+                if neighbor not in color:
+                    color[neighbor] = 1 - color[vertex]
+                    queue.append(neighbor)
+                elif color[neighbor] == color[vertex]:
+                    return False  # Same color = not bipartite
+    
+    return True</pre>
+    </div>
+
+    <div class="box box-practice">
+      <span class="box-title">✅ Graph Practice Problems</span>
+      <ol>
+        <li>Clone a graph (deep copy)</li>
+        <li>Find number of connected components</li>
+        <li>Detect cycle in a directed graph</li>
+        <li>Find shortest path in unweighted graph</li>
+        <li>Course schedule problem (topological sort)</li>
+        <li>Word ladder problem (BFS)</li>
+        <li>Number of islands (DFS/BFS)</li>
+        <li>Minimum spanning tree (Kruskal's or Prim's)</li>
+      </ol>
+    </div>
+
+    <!-- Part 4: Hash Tables -->
+    <h2><span class="icon">🔑</span>Part 4: Hash Tables</h2>
+
+    <h3>What is a Hash Table?</h3>
+    <p>
+      A hash table is a data structure that maps keys to values using a hash function. It provides average O(1) time complexity for insertions, deletions, and lookups.
+    </p>
+
+    <div class="box box-example">
+      <span class="box-title">💡 How Hash Tables Work</span>
+      <ol>
+        <li><strong>Hash Function:</strong> Converts key to an array index</li>
+        <li><strong>Array Storage:</strong> Values stored at computed indices</li>
+        <li><strong>Collision Handling:</strong> What to do when two keys hash to same index</li>
+      </ol>
+      <pre>Example:
+hash("apple") → 5 → array[5] = "red"
+hash("banana") → 2 → array[2] = "yellow"
+hash("grape") → 5 → Collision! (same as apple)</pre>
+    </div>
+
+    <h3>Hash Table Implementation</h3>
+    <div class="box box-example">
+      <span class="box-title">🔧 Hash Table with Chaining</span>
+      <pre>class HashTable:
+    """Hash table using separate chaining for collisions"""
+    
+    def __init__(self, size=10):
+        self.size = size
+        self.table = [[] for _ in range(size)]
+        self.count = 0
+    
+    def _hash(self, key):
+        """Simple hash function - O(1)"""
+        return hash(key) % self.size
+    
+    def put(self, key, value):
+        """Insert or update key-value pair - O(1) average"""
+        index = self._hash(key)
+        
+        # Check if key exists and update
+        for i, (k, v) in enumerate(self.table[index]):
+            if k == key:
+                self.table[index][i] = (key, value)
+                return
+        
+        # Key doesn't exist, add new
+        self.table[index].append((key, value))
+        self.count += 1
+        
+        # Resize if load factor > 0.7
+        if self.count / self.size > 0.7:
+            self._resize()
+    
+    def get(self, key):
+        """Get value by key - O(1) average"""
+        index = self._hash(key)
+        
+        for k, v in self.table[index]:
+            if k == key:
+                return v
+        
+        raise KeyError(f"Key '{key}' not found")
+    
+    def remove(self, key):
+        """Remove key-value pair - O(1) average"""
+        index = self._hash(key)
+        
+        for i, (k, v) in enumerate(self.table[index]):
+            if k == key:
+                self.table[index].pop(i)
+                self.count -= 1
+                return
+        
+        raise KeyError(f"Key '{key}' not found")
+    
+    def contains(self, key):
+        """Check if key exists - O(1) average"""
+        try:
+            self.get(key)
+            return True
+        except KeyError:
+            return False
+    
+    def keys(self):
+        """Get all keys - O(n)"""
+        all_keys = []
+        for bucket in self.table:
+            for key, _ in bucket:
+                all_keys.append(key)
+        return all_keys
+    
+    def values(self):
+        """Get all values - O(n)"""
+        all_values = []
+        for bucket in self.table:
+            for _, value in bucket:
+                all_values.append(value)
+        return all_values
+    
+    def items(self):
+        """Get all key-value pairs - O(n)"""
+        all_items = []
+        for bucket in self.table:
+            all_items.extend(bucket)
+        return all_items
+    
+    def _resize(self):
+        """Resize and rehash - O(n)"""
+        old_table = self.table
+        self.size *= 2
+        self.table = [[] for _ in range(self.size)]
+        self.count = 0
+        
+        # Rehash all items
+        for bucket in old_table:
+            for key, value in bucket:
+                self.put(key, value)
+    
+    def __len__(self):
+        return self.count
+    
+    def __str__(self):
+        items = self.items()
+        return "{" + ", ".join(f"'{k}': {v}" for k, v in items) + "}"
+
+# Usage
+ht = HashTable()
+ht.put("name", "Alice")
+ht.put("age", 25)
+ht.put("city", "NYC")
+
+print(ht.get("name"))      # Alice
+print(ht.contains("age"))  # True
+print(ht.keys())           # ['name', 'age', 'city']
+ht.remove("city")
+print(len(ht))             # 2</pre>
+    </div>
+
+    <h3>Python's Built-in Dictionaries</h3>
+    <div class="box box-example">
+      <span class="box-title">🔧 Using Python Dictionaries (Hash Tables)</span>
+      <pre># Python dict is a highly optimized hash table
+d = {}
+
+# Insert/Update - O(1) average
+d["key"] = "value"
+d["number"] = 42
+
+# Get - O(1) average
+print(d["key"])              # value
+print(d.get("missing", "default"))  # default
+
+# Check existence - O(1) average
+print("key" in d)            # True
+
+# Delete - O(1) average
+del d["number"]
+
+# Iterate
+for key in d:
+    print(key, d[key])
+
+for key, value in d.items():
+    print(key, value)
+
+# Dictionary methods
+d.keys()      # All keys
+d.values()    # All values
+d.items()     # All (key, value) pairs
+d.pop("key")  # Remove and return
+d.clear()     # Remove all
+
+# Dictionary comprehension
+squares = {x: x**2 for x in range(5)}
+print(squares)  # {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}</pre>
+    </div>
+
+    <h3>Hash Table Applications</h3>
+    <div class="box box-example">
+      <span class="box-title">🎯 Common Hash Table Patterns</span>
+      
+      <h4>1. Two Sum Problem</h4>
+      <pre>def two_sum(nums, target):
+    """Find two numbers that sum to target - O(n)"""
+    seen = {}  # value → index
+    
+    for i, num in enumerate(nums):
+        complement = target - num
+        if complement in seen:
+            return [seen[complement], i]
+        seen[num] = i
+    
+    return None
+
+print(two_sum([2, 7, 11, 15], 9))  # [0, 1]</pre>
+
+      <h4>2. First Non-Repeating Character</h4>
+      <pre>def first_non_repeating(s):
+    """Find first non-repeating character - O(n)"""
+    char_count = {}
+    
+    # Count occurrences
+    for char in s:
+        char_count[char] = char_count.get(char, 0) + 1
+    
+    # Find first with count 1
+    for char in s:
+        if char_count[char] == 1:
+            return char
+    
+    return None
+
+print(first_non_repeating("leetcode"))  # 'l'</pre>
+
+      <h4>3. Group Anagrams</h4>
+      <pre>def group_anagrams(words):
+    """Group words that are anagrams - O(n * k log k)"""
+    anagram_groups = {}
+    
+    for word in words:
+        # Sorted word as key
+        key = ''.join(sorted(word))
+        
+        if key not in anagram_groups:
+            anagram_groups[key] = []
+        
+        anagram_groups[key].append(word)
+    
+    return list(anagram_groups.values())
+
+words = ["eat", "tea", "tan", "ate", "nat", "bat"]
+print(group_anagrams(words))
+# [['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]</pre>
+
+      <h4>4. LRU Cache</h4>
+      <pre>from collections import OrderedDict
+
+class LRUCache:
+    """Least Recently Used cache using OrderedDict"""
+    
+    def __init__(self, capacity):
+        self.cache = OrderedDict()
+        self.capacity = capacity
+    
+    def get(self, key):
+        """Get value and mark as recently used - O(1)"""
+        if key not in self.cache:
+            return -1
+        
+        # Move to end (most recent)
+        self.cache.move_to_end(key)
+        return self.cache[key]
+    
+    def put(self, key, value):
+        """Put key-value and evict LRU if needed - O(1)"""
+        if key in self.cache:
+            self.cache.move_to_end(key)
+        
+        self.cache[key] = value
+        
+        if len(self.cache) > self.capacity:
+            # Remove first (least recent)
+            self.cache.popitem(last=False)
+
+cache = LRUCache(2)
+cache.put(1, 1)
+cache.put(2, 2)
+print(cache.get(1))    # 1
+cache.put(3, 3)        # Evicts key 2
+print(cache.get(2))    # -1 (not found)</pre>
+    </div>
+
+    <div class="box box-practice">
+      <span class="box-title">✅ Hash Table Practice Problems</span>
+      <ol>
+        <li>Implement a hash set (no values, only keys)</li>
+        <li>Find all pairs with a given sum</li>
+        <li>Longest substring without repeating characters</li>
+        <li>Valid anagram checker</li>
+        <li>Subarray sum equals K</li>
+        <li>Design a data structure for add and search word</li>
+        <li>Top K frequent elements</li>
+      </ol>
+    </div>
+
+    <!-- Part 5: Tries -->
+    <h2><span class="icon">🌿</span>Part 5: Tries (Prefix Trees)</h2>
+
+    <h3>What is a Trie?</h3>
+    <p>
+      A trie (pronounced "try") is a tree-like data structure used to store strings efficiently. It's particularly useful for autocomplete, spell checking, and IP routing.
+    </p>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Trie Implementation</span>
+      <pre>class TrieNode:
+    """Node in a trie"""
+    def __init__(self):
+        self.children = {}
+        self.is_end_of_word = False
+
+class Trie:
+    """Trie (prefix tree) for string storage"""
+    
+    def __init__(self):
+        self.root = TrieNode()
+    
+    def insert(self, word):
+        """Insert word into trie - O(m) where m is word length"""
+        node = self.root
+        
+        for char in word:
+            if char not in node.children:
+                node.children[char] = TrieNode()
+            node = node.children[char]
+        
+        node.is_end_of_word = True
+    
+    def search(self, word):
+        """Search for exact word - O(m)"""
+        node = self._find_node(word)
+        return node is not None and node.is_end_of_word
+    
+    def starts_with(self, prefix):
+        """Check if any word starts with prefix - O(m)"""
+        return self._find_node(prefix) is not None
+    
+    def _find_node(self, prefix):
+        """Helper to find node for prefix"""
+        node = self.root
+        
+        for char in prefix:
+            if char not in node.children:
+                return None
+            node = node.children[char]
+        
+        return node
+    
+    def autocomplete(self, prefix):
+        """Get all words with given prefix - O(p + n)"""
+        node = self._find_node(prefix)
+        if not node:
+            return []
+        
+        words = []
+        self._dfs_words(node, prefix, words)
+        return words
+    
+    def _dfs_words(self, node, current_word, words):
+        """DFS to collect all words"""
+        if node.is_end_of_word:
+            words.append(current_word)
+        
+        for char, child_node in node.children.items():
+            self._dfs_words(child_node, current_word + char, words)
+    
+    def delete(self, word):
+        """Delete word from trie - O(m)"""
+        def _delete_helper(node, word, index):
+            if index == len(word):
+                if not node.is_end_of_word:
+                    return False
+                node.is_end_of_word = False
+                return len(node.children) == 0
+            
+            char = word[index]
+            if char not in node.children:
+                return False
+            
+            child_node = node.children[char]
+            should_delete = _delete_helper(child_node, word, index + 1)
+            
+            if should_delete:
+                del node.children[char]
+                return len(node.children) == 0 and not node.is_end_of_word
+            
+            return False
+        
+        _delete_helper(self.root, word, 0)
+
+# Usage
+trie = Trie()
+words = ["apple", "app", "application", "apply", "banana"]
+for word in words:
+    trie.insert(word)
+
+print(trie.search("app"))          # True
+print(trie.search("appl"))         # False
+print(trie.starts_with("app"))     # True
+print(trie.autocomplete("app"))    # ['app', 'apple', 'application', 'apply']
+
+trie.delete("app")
+print(trie.search("app"))          # False
+print(trie.search("apple"))        # True (still exists)</pre>
+    </div>
+
+    <div class="box box-practice">
+      <span class="box-title">✅ Trie Practice Problems</span>
+      <ol>
+        <li>Implement a word dictionary with wildcard search</li>
+        <li>Find longest word in dictionary that can be built</li>
+        <li>Implement autocomplete with ranking</li>
+        <li>Replace words with shortest prefix</li>
+        <li>Design search autocomplete system</li>
+      </ol>
+    </div>
+
+    <!-- Complexity Summary -->
+    <h2><span class="icon">⏱️</span>Part 6: Complexity Analysis Summary</h2>
+
+    <div class="summary-box">
+      <h3>Advanced Data Structure Complexity Comparison</h3>
+      
+      <table class="complexity-table">
+        <tr>
+          <th>Data Structure</th>
+          <th>Access</th>
+          <th>Search</th>
+          <th>Insert</th>
+          <th>Delete</th>
+          <th>Space</th>
+        </tr>
+        <tr>
+          <td><strong>Binary Tree</strong></td>
+          <td>O(n)</td>
+          <td>O(n)</td>
+          <td>O(n)</td>
+          <td>O(n)</td>
+          <td>O(n)</td>
+        </tr>
+        <tr>
+          <td><strong>BST (balanced)</strong></td>
+          <td>O(log n)</td>
+          <td>O(log n)</td>
+          <td>O(log n)</td>
+          <td>O(log n)</td>
+          <td>O(n)</td>
+        </tr>
+        <tr>
+          <td><strong>BST (unbalanced)</strong></td>
+          <td>O(n)</td>
+          <td>O(n)</td>
+          <td>O(n)</td>
+          <td>O(n)</td>
+          <td>O(n)</td>
+        </tr>
+        <tr>
+          <td><strong>AVL Tree</strong></td>
+          <td>O(log n)</td>
+          <td>O(log n)</td>
+          <td>O(log n)</td>
+          <td>O(log n)</td>
+          <td>O(n)</td>
+        </tr>
+        <tr>
+          <td><strong>Heap</strong></td>
+          <td>O(n)</td>
+          <td>O(n)</td>
+          <td>O(log n)</td>
+          <td>O(log n)</td>
+          <td>O(n)</td>
+        </tr>
+        <tr>
+          <td><strong>Hash Table</strong></td>
+          <td>-</td>
+          <td>O(1)*</td>
+          <td>O(1)*</td>
+          <td>O(1)*</td>
+          <td>O(n)</td>
+        </tr>
+        <tr>
+          <td><strong>Trie</strong></td>
+          <td>O(m)</td>
+          <td>O(m)</td>
+          <td>O(m)</td>
+          <td>O(m)</td>
+          <td>O(n×m)</td>
+        </tr>
+        <tr>
+          <td><strong>Graph (Adj List)</strong></td>
+          <td>-</td>
+          <td>O(V+E)</td>
+          <td>O(1)</td>
+          <td>O(E)</td>
+          <td>O(V+E)</td>
+        </tr>
+        <tr>
+          <td><strong>Graph (Adj Matrix)</strong></td>
+          <td>O(1)</td>
+          <td>O(V²)</td>
+          <td>O(1)</td>
+          <td>O(1)</td>
+          <td>O(V²)</td>
+        </tr>
+      </table>
+      
+      <p style="margin-top: 15px; font-size: 9pt;">
+        * Average case; worst case is O(n) with poor hash function<br>
+        m = length of string/word, V = vertices, E = edges
+      </p>
+    </div>
+
+    <!-- Comprehensive Practice -->
+    <h2><span class="icon">🎯</span>Comprehensive Practice Problems</h2>
+
+    <div class="box box-practice">
+      <span class="box-title">Level 1: Foundation</span>
+      <ol>
+        <li>Implement all data structures from scratch</li>
+        <li>Convert BST to sorted doubly linked list</li>
+        <li>Build heap from unsorted array</li>
+        <li>Implement graph using both representations</li>
+        <li>Create a simple spell checker using trie</li>
+      </ol>
+    </div>
+
+    <div class="box box-practice">
+      <span class="box-title">Level 2: Integration</span>
+      <ol>
+        <li>Design Twitter feed (hash table + heap)</li>
+        <li>Implement file system (trie + tree)</li>
+        <li>Build a social network graph</li>
+        <li>Create a task dependency resolver (graph + topological sort)</li>
+        <li>Implement Huffman coding (heap + tree)</li>
+      </ol>
+    </div>
+
+    <div class="box box-practice">
+      <span class="box-title">Level 3: Advanced Challenges</span>
+      <ol>
+        <li>Find shortest path in a weighted graph</li>
+        <li>Serialize and deserialize N-ary tree</li>
+        <li>Design a data structure for range queries (segment tree)</li>
+        <li>Implement A* pathfinding algorithm</li>
+        <li>Build an inverted index for search engine</li>
+      </ol>
+    </div>
+
+    <div class="box box-practice">
+      <span class="box-title">🏆 Capstone Project: Code Collaboration Platform</span>
+      <p>Build a simplified version of GitHub using multiple data structures:</p>
+      
+      <h4>Core Features:</h4>
+      <ol>
+        <li><strong>File System (Trie):</strong> Store file paths and navigate directories</li>
+        <li><strong>Version Control (Tree):</strong> Commit history as a tree structure</li>
+        <li><strong>User Network (Graph):</strong> Followers, collaborators, connections</li>
+        <li><strong>Code Search (Hash Table + Trie):</strong> Fast file and symbol lookup</li>
+        <li><strong>Issue Tracker (Heap):</strong> Priority queue for bugs and features</li>
+        <li><strong>Merge Conflicts (Graph):</strong> Detect and resolve conflicts</li>
+      </ol>
+      
+      <h4>Requirements:</h4>
+      <ul>
+        <li>Create, read, update, delete files</li>
+        <li>Commit changes with messages</li>
+        <li>View commit history (tree traversal)</li>
+        <li>Search for files by name prefix (trie)</li>
+        <li>Find path between commits (graph traversal)</li>
+        <li>Prioritize issues by severity (heap)</li>
+        <li>Add/remove collaborators (graph)</li>
+        <li>Autocomplete file names and functions</li>
+      </ul>
+      
+      <p><strong>Bonus:</strong> Add branching and merging functionality!</p>
+    </div>
+
+    <!-- Module Summary -->
+    <h2><span class="icon">📚</span>Module 4 Summary & Quick Reference</h2>
+
+    <div class="summary-box">
+      <h3>Key Concepts to Remember</h3>
+      
+      <h4>Trees</h4>
+      <pre># BST property: left < parent < right
+# Traversals: inorder (sorted), preorder, postorder, level-order
+# AVL: self-balancing with rotations</pre>
+
+      <h4>Heaps</h4>
+      <pre># Min-heap: parent ≤ children
+# Max-heap: parent ≥ children
+# Array indices: parent=(i-1)//2, left=2i+1, right=2i+2
+import heapq  # Python's efficient heap</pre>
+
+      <h4>Graphs</h4>
+      <pre># BFS: queue, level-by-level, shortest path
+# DFS: stack/recursion, explore depth
+# Adjacency list for sparse, matrix for dense</pre>
+
+      <h4>Hash Tables</h4>
+      <pre># O(1) average for insert/search/delete
+# Handle collisions (chaining or open addressing)
+# Python dict is a hash table</pre>
+
+      <h4>Tries</h4>
+      <pre># Prefix tree for strings
+# Autocomplete, spell check, IP routing
+# Space-time tradeoff</pre>
+    </div>
+
+    <div class="box">
+      <span class="box-title">📌 When to Use Each Structure</span>
+      <ul>
+        <li><strong>Trees:</strong> Hierarchical data, BST for sorted data, expression parsing</li>
+        <li><strong>Heaps:</strong> Priority queues, finding min/max, scheduling, streaming data</li>
+        <li><strong>Graphs:</strong> Networks, relationships, maps, dependencies, social connections</li>
+        <li><strong>Hash Tables:</strong> Fast lookups, counting, caching, duplicate detection</li>
+        <li><strong>Tries:</strong> Autocomplete, spell check, prefix matching, dictionaries</li>
+      </ul>
+    </div>
+
+    <!-- Study Tips -->
+    <h2><span class="icon">💡</span>Study Tips for Module 4</h2>
+
+    <div class="box">
+      <span class="box-title">Mastering Advanced Data Structures</span>
+      <ol>
+        <li><strong>Draw Everything:</strong> Visualize trees, graphs, heaps on paper</li>
+        <li><strong>Trace Operations:</strong> Step through insertions, deletions, rotations</li>
+        <li><strong>Compare Trade-offs:</strong> Understand when to use each structure</li>
+        <li><strong>Practice Traversals:</strong> Master BFS, DFS, tree traversals</li>
+        <li><strong>Analyze Complexity:</strong> Always consider time and space</li>
+        <li><strong>Build from Scratch:</strong> Implement each structure multiple times</li>
+        <li><strong>Solve Real Problems:</strong> LeetCode, HackerRank, Codeforces</li>
+        <li><strong>Teach Others:</strong> Best way to solidify understanding</li>
+      </ol>
+    </div>
+
+    <div class="box box-remember">
+      <span class="box-title">🎯 Common Mistakes to Avoid</span>
+      <ul>
+        <li>❌ Forgetting to balance trees (use AVL if needed)</li>
+        <li>❌ Not handling empty cases in recursive tree functions</li>
+        <li>❌ Infinite loops in graph traversals (use visited set!)</li>
+        <li>❌ Poor hash functions causing clustering</li>
+        <li>❌ Not considering load factor in hash tables</li>
+        <li>❌ Confusing BFS and DFS use cases</li>
+        <li>❌ Memory leaks in tree deletions</li>
+      </ul>
+    </div>
+
+    <!-- Conclusion -->
+    <h2><span class="icon">🎓</span>Conclusion</h2>
+
+    <p>
+      Congratulations on completing Module 4! You've mastered advanced data structures that are essential for solving complex problems efficiently. These structures are the foundation of modern software systems, databases, and algorithms.
+    </p>
+
+    <div class="box">
+      <span class="box-title">🚀 You're Now Ready For:</span>
+      <ul>
+        <li>✅ <strong>Module 5:</strong> Algorithms (Sorting, Searching, Dynamic Programming, Greedy, Divide & Conquer)</li>
+        <li>✅ <strong>Module 6:</strong> Problem-Solving Patterns and Interview Preparation</li>
+        <li>✅ Advanced algorithm design and optimization</li>
+        <li>✅ Technical interviews at top tech companies</li>
+        <li>✅ Building complex software systems</li>
+      </ul>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">💭 Final Thoughts</span>
+      <p><strong>Data Structures are Tools:</strong> Like a craftsman choosing the right tool for the job, a great programmer chooses the right data structure for the problem.</p>
+      <p><strong>Practice Makes Perfect:</strong> The more you work with these structures, the more intuitive they become. Build projects, solve problems, and never stop learning.</p>
+      <p><strong>Understand, Don't Memorize:</strong> Focus on understanding how and why each structure works. The implementations will follow naturally.</p>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; padding: 20px; border-top: 2px solid #2c3e50;">
+      <p style="font-size: 14pt; color: #1a5490; font-weight: bold;">
+        "The choice of a data structure can make the difference between a program that runs in a second and one that runs in a year." - Anonymous
+      </p>
+      <p style="font-size: 12pt; color: #566573; margin-top: 20px;">
+        <strong>Keep Building, Keep Optimizing! 🌲🚀💻</strong>
+      </p>
+    </div>
+
+</body>
+</html>

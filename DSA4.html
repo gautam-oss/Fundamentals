@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Module 6 - Problem-Solving & Interview Prep</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <style>
+      body {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 40px 80px;
+        font-family: 'Arial', 'Helvetica', sans-serif;
+        color: #000000;
+        background-color: #ffffff;
+        line-height: 1.6;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        color: #2e4053;
+        margin-bottom: 0.5rem;
+        font-family: 'Arial', sans-serif;
+      }
+
+      h1 {
+        font-size: 24pt;
+        border-bottom: 3px solid #2e4053;
+        padding-bottom: 10px;
+        text-align: center;
+        margin-top: 0;
+        color: #1a5490;
+      }
+
+      h2 {
+        font-size: 16pt;
+        color: #1f618d;
+        margin-top: 30px;
+        border-bottom: 2px solid #d6dbdf;
+        padding-bottom: 5px;
+      }
+
+      h3 {
+        font-size: 13pt;
+        color: #283747;
+        margin-top: 20px;
+        font-weight: bold;
+      }
+
+      h4 {
+        font-size: 11pt;
+        color: #34495e;
+        margin-top: 15px;
+        font-weight: bold;
+      }
+
+      p, li {
+        font-size: 11pt;
+        text-align: justify;
+      }
+
+      ul, ol {
+        margin-bottom: 15px;
+        margin-left: 20px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      .box {
+        border: 2px solid #3498db;
+        padding: 15px;
+        margin: 15px 0;
+        background-color: #ebf5fb;
+        border-radius: 5px;
+      }
+
+      .box-practice {
+        border: 2px solid #16a085;
+        background-color: #e8f8f5;
+      }
+
+      .box-example {
+        border: 2px solid #9b59b6;
+        background-color: #f4ecf7;
+      }
+
+      .box-remember {
+        border: 2px solid #e67e22;
+        background-color: #fef5e7;
+      }
+
+      .box-warning {
+        border: 2px solid #e74c3c;
+        background-color: #fadbd8;
+      }
+
+      .box-title {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 10px;
+        font-size: 11pt;
+        color: #2c3e50;
+      }
+
+      pre {
+        background-color: #f4f6f7;
+        border: 1px solid #d5d8dc;
+        padding: 12px;
+        font-family: 'Consolas', 'Courier New', monospace;
+        font-size: 10pt;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        border-radius: 4px;
+        margin: 10px 0;
+      }
+
+      code {
+        font-family: 'Consolas', 'Courier New', monospace;
+        background-color: #f4f6f7;
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-size: 10pt;
+        color: #c0392b;
+      }
+
+      .icon {
+        font-family: 'Segoe UI Emoji', sans-serif;
+        margin-right: 5px;
+      }
+
+      .meta-header {
+        text-align: center;
+        font-size: 12pt;
+        color: #566573;
+        margin-bottom: 40px;
+        font-style: italic;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        font-size: 10pt;
+      }
+
+      th, td {
+        border: 1px solid #000;
+        padding: 10px;
+        text-align: left;
+      }
+
+      th {
+        background-color: #3498db;
+        color: white;
+        font-weight: bold;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f2f2f2;
+      }
+
+      .summary-box {
+        border: 3px solid #2c3e50;
+        background-color: #ecf0f1;
+        padding: 20px;
+        margin: 30px 0;
+      }
+
+      .pattern-box {
+        border: 2px solid #8e44ad;
+        background-color: #f4ecf7;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 5px;
+      }
+    </style>
+</head>
+<body>
+    <h1>🎯 Python Module 6: Problem-Solving & Interview Prep</h1>
+    <div class="meta-header">Coding Patterns · Interview Strategies · System Design · Career Development</div>
+
+    <div class="box box-remember">
+      <span class="box-title">📋 Module Overview</span>
+      <p><strong>Prerequisites:</strong> Completion of Modules 1-5</p>
+      <p><strong>Goal:</strong> Master problem-solving patterns and ace technical interviews</p>
+      <p><strong>What You'll Learn:</strong></p>
+      <ul>
+        <li>14 Essential Coding Patterns</li>
+        <li>Interview Problem-Solving Framework</li>
+        <li>Communication and Coding Interview Best Practices</li>
+        <li>System Design Fundamentals</li>
+        <li>Behavioral Interview Preparation</li>
+        <li>Company-Specific Tips (FAANG+)</li>
+        <li>Post-Interview and Negotiation Strategies</li>
+      </ul>
+    </div>
+
+    <!-- Part 1: Essential Coding Patterns -->
+    <h2><span class="icon">🧩</span>Part 1: Essential Coding Patterns</h2>
+
+    <h3>Pattern 1: Two Pointers</h3>
+    <div class="pattern-box">
+      <span class="box-title">📝 When to Use</span>
+      <p>Use when dealing with sorted arrays or linked lists, need to find pairs/triplets, or remove duplicates.</p>
+      
+      <h4>Template</h4>
+      <pre>def two_pointers_template(arr):
+    left, right = 0, len(arr) - 1
+    
+    while left < right:
+        # Process current pointers
+        
+        # Move pointers based on condition
+        if condition:
+            left += 1
+        else:
+            right -= 1
+    
+    return result</pre>
+
+      <h4>Example: Two Sum (Sorted Array)</h4>
+      <pre>def two_sum_sorted(arr, target):
+    """Find two numbers that sum to target - O(n)"""
+    left, right = 0, len(arr) - 1
+    
+    while left < right:
+        current_sum = arr[left] + arr[right]
+        
+        if current_sum == target:
+            return [left, right]
+        elif current_sum < target:
+            left += 1
+        else:
+            right -= 1
+    
+    return []
+
+print(two_sum_sorted([1, 2, 3, 4, 6], 6))  # [1, 3]</pre>
+
+      <h4>Example: Remove Duplicates</h4>
+      <pre>def remove_duplicates(arr):
+    """Remove duplicates in-place - O(n)"""
+    if not arr:
+        return 0
+    
+    write_pointer = 1
+    
+    for read_pointer in range(1, len(arr)):
+        if arr[read_pointer] != arr[read_pointer - 1]:
+            arr[write_pointer] = arr[read_pointer]
+            write_pointer += 1
+    
+    return write_pointer
+
+arr = [1, 1, 2, 2, 3, 4, 4, 5]
+length = remove_duplicates(arr)
+print(arr[:length])  # [1, 2, 3, 4, 5]</pre>
+
+      <h4>Common Problems</h4>
+      <ul>
+        <li>Container with most water</li>
+        <li>3Sum, 4Sum</li>
+        <li>Trapping rain water</li>
+        <li>Palindrome linked list</li>
+      </ul>
+    </div>
+
+    <h3>Pattern 2: Sliding Window</h3>
+    <div class="pattern-box">
+      <span class="box-title">📝 When to Use</span>
+      <p>Use for problems involving contiguous subarrays/substrings, maximum/minimum in subarray, or finding patterns in strings.</p>
+      
+      <h4>Fixed-Size Window Template</h4>
+      <pre>def sliding_window_fixed(arr, k):
+    """Fixed window of size k"""
+    window_sum = sum(arr[:k])
+    max_sum = window_sum
+    
+    for i in range(k, len(arr)):
+        # Slide window: remove left, add right
+        window_sum = window_sum - arr[i - k] + arr[i]
+        max_sum = max(max_sum, window_sum)
+    
+    return max_sum</pre>
+
+      <h4>Variable-Size Window Template</h4>
+      <pre>def sliding_window_variable(arr, target):
+    """Variable window based on condition"""
+    left = 0
+    window_sum = 0
+    result = float('inf')
+    
+    for right in range(len(arr)):
+        window_sum += arr[right]
+        
+        while window_sum >= target:
+            result = min(result, right - left + 1)
+            window_sum -= arr[left]
+            left += 1
+    
+    return result if result != float('inf') else 0</pre>
+
+      <h4>Example: Longest Substring Without Repeating Characters</h4>
+      <pre>def longest_substring_without_repeating(s):
+    """Find longest substring with unique chars - O(n)"""
+    char_set = set()
+    left = 0
+    max_length = 0
+    
+    for right in range(len(s)):
+        # Shrink window until no duplicates
+        while s[right] in char_set:
+            char_set.remove(s[left])
+            left += 1
+        
+        char_set.add(s[right])
+        max_length = max(max_length, right - left + 1)
+    
+    return max_length
+
+print(longest_substring_without_repeating("abcabcbb"))  # 3 ("abc")</pre>
+
+      <h4>Example: Minimum Window Substring</h4>
+      <pre>from collections import Counter
+
+def min_window_substring(s, t):
+    """Minimum window containing all chars of t - O(n)"""
+    if not s or not t:
+        return ""
+    
+    target_count = Counter(t)
+    required = len(target_count)
+    formed = 0
+    window_counts = {}
+    
+    left = 0
+    min_len = float('inf')
+    min_left = 0
+    
+    for right in range(len(s)):
+        char = s[right]
+        window_counts[char] = window_counts.get(char, 0) + 1
+        
+        if char in target_count and window_counts[char] == target_count[char]:
+            formed += 1
+        
+        while left <= right and formed == required:
+            # Update result
+            if right - left + 1 < min_len:
+                min_len = right - left + 1
+                min_left = left
+            
+            # Shrink window
+            char = s[left]
+            window_counts[char] -= 1
+            if char in target_count and window_counts[char] < target_count[char]:
+                formed -= 1
+            left += 1
+    
+    return "" if min_len == float('inf') else s[min_left:min_left + min_len]
+
+print(min_window_substring("ADOBECODEBANC", "ABC"))  # "BANC"</pre>
+
+      <h4>Common Problems</h4>
+      <ul>
+        <li>Maximum sum subarray of size K</li>
+        <li>Longest substring with K distinct characters</li>
+        <li>Permutation in string</li>
+        <li>Fruit into baskets</li>
+      </ul>
+    </div>
+
+    <h3>Pattern 3: Fast & Slow Pointers</h3>
+    <div class="pattern-box">
+      <span class="box-title">📝 When to Use</span>
+      <p>Use for cycle detection, finding middle element, or palindrome checking in linked lists.</p>
+      
+      <h4>Example: Detect Cycle in Linked List</h4>
+      <pre>def has_cycle(head):
+    """Floyd's cycle detection - O(n) time, O(1) space"""
+    slow = fast = head
+    
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        
+        if slow == fast:
+            return True
+    
+    return False
+
+def find_cycle_start(head):
+    """Find where cycle begins"""
+    slow = fast = head
+    
+    # Find meeting point
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow == fast:
+            break
+    
+    if not fast or not fast.next:
+        return None
+    
+    # Move slow to head, both move one step at a time
+    slow = head
+    while slow != fast:
+        slow = slow.next
+        fast = fast.next
+    
+    return slow</pre>
+
+      <h4>Example: Find Middle of Linked List</h4>
+      <pre>def find_middle(head):
+    """Find middle node - O(n)"""
+    slow = fast = head
+    
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+    
+    return slow</pre>
+
+      <h4>Example: Happy Number</h4>
+      <pre>def is_happy(n):
+    """Check if number is happy - O(log n)"""
+    def get_next(num):
+        total = 0
+        while num > 0:
+            digit = num % 10
+            total += digit * digit
+            num //= 10
+        return total
+    
+    slow = n
+    fast = get_next(n)
+    
+    while fast != 1 and slow != fast:
+        slow = get_next(slow)
+        fast = get_next(get_next(fast))
+    
+    return fast == 1
+
+print(is_happy(19))  # True</pre>
+
+      <h4>Common Problems</h4>
+      <ul>
+        <li>Linked list cycle length</li>
+        <li>Palindrome linked list</li>
+        <li>Reorder list</li>
+        <li>Circular array loop</li>
+      </ul>
+    </div>
+
+    <h3>Pattern 4: Merge Intervals</h3>
+    <div class="pattern-box">
+      <span class="box-title">📝 When to Use</span>
+      <p>Use when dealing with overlapping intervals, scheduling problems, or range queries.</p>
+      
+      <h4>Example: Merge Overlapping Intervals</h4>
+      <pre>def merge_intervals(intervals):
+    """Merge overlapping intervals - O(n log n)"""
+    if not intervals:
+        return []
+    
+    # Sort by start time
+    intervals.sort(key=lambda x: x[0])
+    merged = [intervals[0]]
+    
+    for current in intervals[1:]:
+        last_merged = merged[-1]
+        
+        if current[0] <= last_merged[1]:
+            # Overlapping - merge
+            last_merged[1] = max(last_merged[1], current[1])
+        else:
+            # Non-overlapping - add new interval
+            merged.append(current)
+    
+    return merged
+
+intervals = [[1, 3], [2, 6], [8, 10], [15, 18]]
+print(merge_intervals(intervals))  # [[1, 6], [8, 10], [15, 18]]</pre>
+
+      <h4>Example: Insert Interval</h4>
+      <pre>def insert_interval(intervals, new_interval):
+    """Insert and merge interval - O(n)"""
+    result = []
+    i = 0
+    n = len(intervals)
+    
+    # Add all intervals before new_interval
+    while i < n and intervals[i][1] < new_interval[0]:
+        result.append(intervals[i])
+        i += 1
+    
+    # Merge overlapping intervals
+    while i < n and intervals[i][0] <= new_interval[1]:
+        new_interval[0] = min(new_interval[0], intervals[i][0])
+        new_interval[1] = max(new_interval[1], intervals[i][1])
+        i += 1
+    result.append(new_interval)
+    
+    # Add remaining intervals
+    while i < n:
+        result.append(intervals[i])
+        i += 1
+    
+    return result</pre>
+
+      <h4>Common Problems</h4>
+      <ul>
+        <li>Interval list intersections</li>
+        <li>Employee free time</li>
+        <li>Meeting rooms I & II</li>
+        <li>Minimum arrows to burst balloons</li>
+      </ul>
+    </div>
+
+    <h3>Pattern 5: Cyclic Sort</h3>
+    <div class="pattern-box">
+      <span class="box-title">📝 When to Use</span>
+      <p>Use when dealing with arrays containing numbers in a given range (1 to n).</p>
+      
+      <h4>Example: Cyclic Sort</h4>
+      <pre>def cyclic_sort(nums):
+    """Sort numbers 1 to n - O(n)"""
+    i = 0
+    while i < len(nums):
+        correct_index = nums[i] - 1
+        if nums[i] != nums[correct_index]:
+            nums[i], nums[correct_index] = nums[correct_index], nums[i]
+        else:
+            i += 1
+    return nums
+
+print(cyclic_sort([3, 1, 5, 4, 2]))  # [1, 2, 3, 4, 5]</pre>
+
+      <h4>Example: Find Missing Number</h4>
+      <pre>def find_missing_number(nums):
+    """Find missing number in 0 to n - O(n)"""
+    i = 0
+    n = len(nums)
+    
+    # Place each number at its correct index
+    while i < n:
+        correct_index = nums[i]
+        if nums[i] < n and nums[i] != nums[correct_index]:
+            nums[i], nums[correct_index] = nums[correct_index], nums[i]
+        else:
+            i += 1
+    
+    # Find first index where number doesn't match
+    for i in range(n):
+        if nums[i] != i:
+            return i
+    
+    return n
+
+print(find_missing_number([4, 0, 3, 1]))  # 2</pre>
+
+      <h4>Common Problems</h4>
+      <ul>
+        <li>Find all duplicates in array</li>
+        <li>Find all missing numbers</li>
+        <li>Find corrupt pair</li>
+        <li>First K missing positive numbers</li>
+      </ul>
+    </div>
+
+    <h3>Pattern 6: In-place Reversal of Linked List</h3>
+    <div class="pattern-box">
+      <span class="box-title">📝 When to Use</span>
+      <p>Use when asked to reverse linked lists or parts of linked lists without extra space.</p>
+      
+      <h4>Example: Reverse Linked List</h4>
+      <pre>def reverse_list(head):
+    """Reverse entire linked list - O(n) time, O(1) space"""
+    prev = None
+    current = head
+    
+    while current:
+        next_node = current.next
+        current.next = prev
+        prev = current
+        current = next_node
+    
+    return prev</pre>
+
+      <h4>Example: Reverse Sublist</h4>
+      <pre>def reverse_sublist(head, left, right):
+    """Reverse portion from position left to right"""
+    if not head or left == right:
+        return head
+    
+    dummy = ListNode(0)
+    dummy.next = head
+    prev = dummy
+    
+    # Move to node before left
+    for _ in range(left - 1):
+        prev = prev.next
+    
+    # Reverse the sublist
+    current = prev.next
+    for _ in range(right - left):
+        next_node = current.next
+        current.next = next_node.next
+        next_node.next = prev.next
+        prev.next = next_node
+    
+    return dummy.next</pre>
+
+      <h4>Common Problems</h4>
+      <ul>
+        <li>Reverse nodes in k-group</li>
+        <li>Rotate list</li>
+        <li>Reverse alternate k nodes</li>
+        <li>Reverse every k elements</li>
+      </ul>
+    </div>
+
+    <h3>Pattern 7: Tree BFS & DFS</h3>
+    <div class="pattern-box">
+      <span class="box-title">📝 When to Use</span>
+      <p>Use for tree traversal, level-order processing, or path-finding problems.</p>
+      
+      <h4>BFS Template (Level Order)</h4>
+      <pre>from collections import deque
+
+def level_order_traversal(root):
+    """Process tree level by level - O(n)"""
+    if not root:
+        return []
+    
+    result = []
+    queue = deque([root])
+    
+    while queue:
+        level_size = len(queue)
+        current_level = []
+        
+        for _ in range(level_size):
+            node = queue.popleft()
+            current_level.append(node.val)
+            
+            if node.left:
+                queue.append(node.left)
+            if node.right:
+                queue.append(node.right)
+        
+        result.append(current_level)
+    
+    return result</pre>
+
+      <h4>DFS Template (Recursive)</h4>
+      <pre>def dfs_template(root):
+    """DFS traversal with path tracking"""
+    def dfs(node, path, result):
+        if not node:
+            return
+        
+        # Add current node
+        path.append(node.val)
+        
+        # Leaf node - process path
+        if not node.left and not node.right:
+            result.append(path.copy())
+        
+        # Recurse
+        dfs(node.left, path, result)
+        dfs(node.right, path, result)
+        
+        # Backtrack
+        path.pop()
+    
+    result = []
+    dfs(root, [], result)
+    return result</pre>
+
+      <h4>Example: Maximum Depth</h4>
+      <pre>def max_depth(root):
+    """Find maximum depth - O(n)"""
+    if not root:
+        return 0
+    
+    return 1 + max(max_depth(root.left), max_depth(root.right))</pre>
+
+      <h4>Common Problems</h4>
+      <ul>
+        <li>Zigzag level order traversal</li>
+        <li>Binary tree right side view</li>
+        <li>Path sum I, II, III</li>
+        <li>Lowest common ancestor</li>
+      </ul>
+    </div>
+
+    <h3>Pattern 8: Top K Elements</h3>
+    <div class="pattern-box">
+      <span class="box-title">📝 When to Use</span>
+      <p>Use when asked to find top/smallest/frequent K elements.</p>
+      
+      <h4>Example: K Largest Elements</h4>
+      <pre>import heapq
+
+def find_k_largest(nums, k):
+    """Find k largest elements - O(n log k)"""
+    # Use min-heap of size k
+    min_heap = []
+    
+    for num in nums:
+        heapq.heappush(min_heap, num)
+        if len(min_heap) > k:
+            heapq.heappop(min_heap)
+    
+    return min_heap
+
+print(find_k_largest([3, 2, 1, 5, 6, 4], 2))  # [5, 6]</pre>
+
+      <h4>Example: Top K Frequent Elements</h4>
+      <pre>from collections import Counter
+import heapq
+
+def top_k_frequent(nums, k):
+    """Find k most frequent elements - O(n log k)"""
+    count = Counter(nums)
+    
+    # Use heap with (frequency, element)
+    return heapq.nlargest(k, count.keys(), key=count.get)
+
+print(top_k_frequent([1,1,1,2,2,3], 2))  # [1, 2]</pre>
+
+      <h4>Common Problems</h4>
+      <ul>
+        <li>Kth smallest element in BST</li>
+        <li>K closest points to origin</li>
+        <li>Reorganize string</li>
+        <li>Frequency sort</li>
+      </ul>
+    </div>
+
+    <h3>Pattern 9: Modified Binary Search</h3>
+    <div class="pattern-box">
+      <span class="box-title">📝 When to Use</span>
+      <p>Use for sorted/rotated arrays, finding peaks, or search space reduction.</p>
+      
+      <h4>Example: Search in Rotated Array</h4>
+      <pre>def search_rotated(nums, target):
+    """Search in rotated sorted array - O(log n)"""
+    left, right = 0, len(nums) - 1
+    
+    while left <= right:
+        mid = left + (right - left) // 2
+        
+        if nums[mid] == target:
+            return mid
+        
+        # Determine which half is sorted
+        if nums[left] <= nums[mid]:
+            # Left half is sorted
+            if nums[left] <= target < nums[mid]:
+                right = mid - 1
+            else:
+                left = mid + 1
+        else:
+            # Right half is sorted
+            if nums[mid] < target <= nums[right]:
+                left = mid + 1
+            else:
+                right = mid - 1
+    
+    return -1</pre>
+
+      <h4>Example: Find Peak Element</h4>
+      <pre>def find_peak_element(nums):
+    """Find any peak element - O(log n)"""
+    left, right = 0, len(nums) - 1
+    
+    while left < right:
+        mid = left + (right - left) // 2
+        
+        if nums[mid] > nums[mid + 1]:
+            right = mid
+        else:
+            left = mid + 1
+    
+    return left</pre>
+
+      <h4>Common Problems</h4>
+      <ul>
+        <li>Find minimum in rotated array</li>
+        <li>Search in 2D matrix</li>
+        <li>Find smallest letter greater than target</li>
+        <li>Median of two sorted arrays</li>
+      </ul>
+    </div>
+
+    <h3>Pattern 10: Subsets & Permutations</h3>
+    <div class="pattern-box">
+      <span class="box-title">📝 When to Use</span>
+      <p>Use when asked to generate all combinations, permutations, or subsets.</p>
+      
+      <h4>Example: Generate Subsets</h4>
+      <pre>def subsets(nums):
+    """Generate all subsets - O(2^n)"""
+    result = []
+    
+    def backtrack(start, path):
+        result.append(path.copy())
+        
+        for i in range(start, len(nums)):
+            path.append(nums[i])
+            backtrack(i + 1, path)
+            path.pop()
+    
+    backtrack(0, [])
+    return result
+
+print(subsets([1, 2, 3]))
+# [[], [1], [1,2], [1,2,3], [1,3], [2], [2,3], [3]]</pre>
+
+      <h4>Example: Generate Permutations</h4>
+      <pre>def permutations(nums):
+    """Generate all permutations - O(n!)"""
+    result = []
+    
+    def backtrack(path, remaining):
+        if not remaining:
+            result.append(path.copy())
+            return
+        
+        for i in range(len(remaining)):
+            backtrack(path + [remaining[i]], 
+                     remaining[:i] + remaining[i+1:])
+    
+    backtrack([], nums)
+    return result
+
+print(permutations([1, 2, 3]))
+# [[1,2,3], [1,3,2], [2,1,3], [2,3,1], [3,1,2], [3,2,1]]</pre>
+
+      <h4>Common Problems</h4>
+      <ul>
+        <li>Subsets with duplicates</li>
+        <li>Letter case permutation</li>
+        <li>Combination sum</li>
+        <li>Generate parentheses</li>
+      </ul>
+    </div>
+
+    <h3>Patterns 11-14: Additional Key Patterns</h3>
+    <div class="box box-example">
+      <span class="box-title">🎯 Quick Reference</span>
+      
+      <h4>Pattern 11: Bitwise XOR</h4>
+      <ul>
+        <li><strong>Use:</strong> Finding missing/duplicate numbers, single number problems</li>
+        <li><strong>Key:</strong> a ^ a = 0, a ^ 0 = a</li>
+        <li><strong>Example:</strong> Find single number in array where all others appear twice</li>
+      </ul>
+
+      <h4>Pattern 12: Binary Tree Path Sum</h4>
+      <ul>
+        <li><strong>Use:</strong> DFS with sum tracking in trees</li>
+        <li><strong>Example:</strong> Path sum I, II, III problems</li>
+      </ul>
+
+      <h4>Pattern 13: Topological Sort</h4>
+      <ul>
+        <li><strong>Use:</strong> Dependency resolution, course scheduling</li>
+        <li><strong>Key:</strong> Kahn's algorithm or DFS-based</li>
+        <li><strong>Example:</strong> Course schedule, alien dictionary</li>
+      </ul>
+
+      <h4>Pattern 14: Dynamic Programming Patterns</h4>
+      <ul>
+        <li><strong>0/1 Knapsack:</strong> Include/exclude decisions</li>
+        <li><strong>Unbounded Knapsack:</strong> Unlimited use of items</li>
+        <li><strong>Fibonacci:</strong> State depends on previous states</li>
+        <li><strong>LCS/LIS:</strong> Sequence matching problems</li>
+      </ul>
+    </div>
+
+    <!-- Part 2: Interview Framework -->
+    <h2><span class="icon">🎤</span>Part 2: The Interview Framework</h2>
+
+    <h3>The STAR Method for Problem Solving</h3>
+    <div class="box box-remember">
+      <span class="box-title">⭐ STAR Framework</span>
+      <ol>
+        <li><strong>S - Situation:</strong> Understand the problem completely</li>
+        <li><strong>T - Task:</strong> Identify what needs to be accomplished</li>
+        <li><strong>A - Action:</strong> Explain your approach and implement it</li>
+        <li><strong>R - Result:</strong> Analyze complexity and optimize</li>
+      </ol>
+    </div>
+
+    <h3>Step-by-Step Interview Process</h3>
+    <div class="box box-example">
+      <span class="box-title">🔧 The 7-Step Interview Process</span>
+      
+      <h4>Step 1: Listen Carefully (2 minutes)</h4>
+      <ul>
+        <li>Write down key information</li>
+        <li>Note constraints (time/space limits, input ranges)</li>
+        <li>Don't interrupt - let interviewer finish</li>
+        <li>Mentally identify similar problems you've solved</li>
+      </ul>
+
+      <h4>Step 2: Ask Clarifying Questions (2-3 minutes)</h4>
+      <pre>Essential Questions:
+✓ "What is the expected input size/range?"
+✓ "Can the input be empty/null?"
+✓ "Are there duplicate elements?"
+✓ "Is the input sorted?"
+✓ "Should I optimize for time or space?"
+✓ "What should I return if no solution exists?"
+✓ "Can I modify the input array/string?"</pre>
+
+      <h4>Step 3: Work Through Examples (3-4 minutes)</h4>
+      <ul>
+        <li>Start with a simple example</li>
+        <li>Try an edge case (empty, single element)</li>
+        <li>Try a complex case</li>
+        <li>Walk through manually to understand pattern</li>
+        <li>Verify your understanding with interviewer</li>
+      </ul>
+
+      <h4>Step 4: Explain Your Approach (3-5 minutes)</h4>
+      <pre>What to Cover:
+1. High-level strategy (which pattern/algorithm)
+2. Why this approach works
+3. Time and space complexity estimate
+4. Any trade-offs you're making
+
+Example:
+"I'll use a sliding window approach because we need to find
+a contiguous subarray. I'll maintain a window and expand/shrink
+it based on the sum. This will be O(n) time and O(1) space,
+which is better than the brute force O(n²) approach."</pre>
+
+      <h4>Step 5: Code the Solution (15-20 minutes)</h4>
+      <ul>
+        <li><strong>Start with helper functions:</strong> Write signatures first</li>
+        <li><strong>Use meaningful names:</strong> left_pointer, not i</li>
+        <li><strong>Comment your code:</strong> Explain complex parts</li>
+        <li><strong>Think out loud:</strong> Explain what you're writing</li>
+        <li><strong>Handle edge cases:</strong> Check for null, empty, etc.</li>
+        <li><strong>Write clean code:</strong> Proper indentation, spacing</li>
+      </ul>
+
+      <h4>Step 6: Test Your Code (5-7 minutes)</h4>
+      <pre>Testing Strategy:
+1. Small input: Test with 1-2 elements
+2. Normal case: Use example from problem
+3. Edge cases:
+   - Empty input
+   - Single element
+   - All same elements
+   - Maximum/minimum values
+4. Walk through line by line
+5. Track variable values in a table</pre>
+
+      <h4>Step 7: Optimize and Discuss (5 minutes)</h4>
+      <ul>
+        <li>Analyze time and space complexity</li>
+        <li>Discuss possible optimizations</li>
+        <li>Mention alternative approaches</li>
+        <li>Talk about trade-offs</li>
+        <li>Discuss how it would scale</li>
+      </ul>
+    </div>
+
+    <h3>Communication Best Practices</h3>
+    <div class="box box-remember">
+      <span class="box-title">💬 How to Communicate During Interviews</span>
+      
+      <h4>DO:</h4>
+      <ul>
+        <li>✅ Think out loud - share your thought process</li>
+        <li>✅ Ask questions when stuck</li>
+        <li>✅ Admit when you don't know something</li>
+        <li>✅ Be receptive to hints</li>
+        <li>✅ Explain your reasoning</li>
+        <li>✅ Stay calm and positive</li>
+        <li>✅ Use whiteboard/notepad to visualize</li>
+      </ul>
+
+      <h4>DON'T:</h4>
+      <ul>
+        <li>❌ Go silent for long periods</li>
+        <li>❌ Jump straight to coding</li>
+        <li>❌ Argue with the interviewer</li>
+        <li>❌ Get defensive about mistakes</li>
+        <li>❌ Give up easily</li>
+        <li>❌ Ramble without structure</li>
+        <li>❌ Write messy, unreadable code</li>
+      </ul>
+    </div>
+
+    <h3>Handling Common Situations</h3>
+    <div class="box box-warning">
+      <span class="box-title">⚠️ What to Do When...</span>
+      
+      <h4>You're Stuck</h4>
+      <pre>"I'm thinking through a few approaches. Let me talk through
+what I'm considering:
+1. Brute force would be...
+2. I could optimize using...
+3. What if I tried...
+
+I think approach 2 is most promising. Can I explore that?"</pre>
+
+      <h4>You Made a Mistake</h4>
+      <pre>"Actually, I notice an issue here. This won't work when...
+Let me fix that."
+
+Don't: Silently fix and hope they didn't notice
+Do: Acknowledge and fix confidently</pre>
+
+      <h4>Interviewer Gives a Hint</h4>
+      <pre>"That's helpful, thank you! So if I use a hash map here,
+I can reduce the lookup time to O(1)..."
+
+Always acknowledge hints and explain how you'll use them.</pre>
+
+      <h4>You Finish Early</h4>
+      <pre>"I believe this solution is correct. Let me walk through
+the complexity analysis:
+- Time: O(n log n) due to sorting
+- Space: O(n) for the hash map
+
+Would you like me to discuss optimizations or alternative
+approaches?"</pre>
+
+      <h4>Running Out of Time</h4>
+      <pre>"I realize we're running short on time. Let me outline
+the key steps remaining:
+1. Handle edge case for...
+2. Add validation for...
+3. The overall approach would still be O(n)
+
+Would you like me to focus on any particular part?"</pre>
+    </div>
+
+    <!-- Part 3: System Design Basics -->
+    <h2><span class="icon">🏗️</span>Part 3: System Design Fundamentals</h2>
+
+    <h3>System Design Interview Framework</h3>
+    <div class="box box-example">
+      <span class="box-title">🎯 6-Step System Design Process</span>
+      
+      <h4>Step 1: Requirements Clarification (5 min)</h4>
+      <pre>Functional Requirements:
+- What features does the system need?
+- Who are the users?
+- What are the core use cases?
+
+Non-Functional Requirements:
+- How many users?
+- Read vs write ratio?
+- Latency requirements?
+- Availability requirements?
+- Consistency vs availability trade-off?
+
+Example for URL Shortener:
+Functional:
+✓ Shorten long URLs
+✓ Redirect short URL to original
+✓ (Optional) Custom URLs, analytics
+
+Non-Functional:
+✓ 100M URLs shortened per month
+✓ Read:Write = 100:1
+✓ Low latency (<100ms)
+✓ High availability (99.9%)</pre>
+
+      <h4>Step 2: Capacity Estimation (5 min)</h4>
+      <pre>Traffic Estimates:
+- DAU (Daily Active Users)
+- QPS (Queries Per Second)
+- Peak QPS (usually 2-3x average)
+
+Storage Estimates:
+- Data per record × Records
+- Growth over time (3-5 years)
+
+Bandwidth Estimates:
+- Average request/response size
+- QPS × Size
+
+Example:
+- 100M URLs/month = ~40 new URLs/second
+- 4B redirects/month = ~1.5K redirects/second
+- Storage: 500 bytes × 100M × 12 months × 5 years = 300GB</pre>
+
+      <h4>Step 3: System Interface (2 min)</h4>
+      <pre>Define APIs:
+
+createURL(api_key, original_url, custom_alias=None, expire_date=None)
+  Returns: shortened_url
+
+getURL(short_url)
+  Returns: original_url
+
+deleteURL(api_key, short_url)
+  Returns: success/failure</pre>
+
+      <h4>Step 4: High-Level Design (10 min)</h4>
+      <pre>Components:
+┌─────────┐
+│ Client  │
+└────┬────┘
+     │
+┌────▼────────────┐
+│  Load Balancer  │
+└────┬────────────┘
+     │
+     ├──┬──┬──┬──┬───
+     │  │  │  │  │
+┌────▼──▼──▼──▼──▼──┐
+│   App Servers      │
+└────┬───────────────┘
+     │
+┌────▼────────┬──────┐
+│   Cache     │  DB  │
+└─────────────┴──────┘</pre>
+
+      <h4>Step 5: Detailed Design (15-20 min)</h4>
+      <ul>
+        <li><strong>Database Schema:</strong> What tables? Relationships?</li>
+        <li><strong>Algorithm:</strong> How to generate short URLs? (base62 encoding, hash)</li>
+        <li><strong>Caching:</strong> What to cache? Eviction policy?</li>
+        <li><strong>Partitioning:</strong> How to shard data?</li>
+        <li><strong>Replication:</strong> Master-slave? Multi-master?</li>
+      </ul>
+
+      <h4>Step 6: Bottlenecks & Trade-offs (5-10 min)</h4>
+      <ul>
+        <li>Single points of failure</li>
+        <li>Scalability limitations</li>
+        <li>Consistency vs availability</li>
+        <li>Latency optimization</li>
+      </ul>
+    </div>
+
+    <h3>Key System Design Concepts</h3>
+    <div class="box box-remember">
+      <span class="box-title">📚 Must-Know Concepts</span>
+      
+      <h4>1. Load Balancing</h4>
+      <ul>
+        <li>Round Robin</li>
+        <li>Least Connections</li>
+        <li>Consistent Hashing</li>
+      </ul>
+
+      <h4>2. Caching</h4>
+      <ul>
+        <li>Cache-aside</li>
+        <li>Write-through</li>
+        <li>Write-back</li>
+        <li>LRU, LFU eviction</li>
+      </ul>
+
+      <h4>3. Database</h4>
+      <ul>
+        <li>SQL vs NoSQL</li>
+        <li>Normalization vs Denormalization</li>
+        <li>Indexing strategies</li>
+        <li>Sharding (horizontal partitioning)</li>
+        <li>Replication (master-slave, multi-master)</li>
+      </ul>
+
+      <h4>4. CAP Theorem</h4>
+      <ul>
+        <li>Consistency</li>
+        <li>Availability</li>
+        <li>Partition Tolerance</li>
+        <li>Can only guarantee 2 of 3</li>
+      </ul>
+
+      <h4>5. Communication</h4>
+      <ul>
+        <li>HTTP vs WebSocket</li>
+        <li>REST vs RPC</li>
+        <li>Message Queues</li>
+        <li>Pub/Sub patterns</li>
+      </ul>
+    </div>
+
+    <h3>Common System Design Problems</h3>
+    <div class="box box-practice">
+      <span class="box-title">✅ Practice These Designs</span>
+      <ol>
+        <li>URL Shortener (like bit.ly)</li>
+        <li>Social Media Feed (like Twitter)</li>
+        <li>Chat Application (like WhatsApp)</li>
+        <li>Video Streaming (like YouTube)</li>
+        <li>Ride Sharing (like Uber)</li>
+        <li>Web Crawler (like Google)</li>
+        <li>Notification System</li>
+        <li>Rate Limiter</li>
+        <li>Key-Value Store</li>
+        <li>Distributed Cache</li>
+      </ol>
+    </div>
+
+    <!-- Part 4: Behavioral Interviews -->
+    <h2><span class="icon">👥</span>Part 4: Behavioral Interviews</h2>
+
+    <h3>STAR Method for Behavioral Questions</h3>
+    <div class="box box-example">
+      <span class="box-title">⭐ STAR Framework Explained</span>
+      <ul>
+        <li><strong>S - Situation:</strong> Set the context (20%)</li>
+        <li><strong>T - Task:</strong> What needed to be done (10%)</li>
+        <li><strong>A - Action:</strong> What YOU did (50%)</li>
+        <li><strong>R - Result:</strong> Outcome and learnings (20%)</li>
+      </ul>
+
+      <h4>Example: "Tell me about a time you solved a difficult problem"</h4>
+      <pre><strong>Situation:</strong> During my internship at XYZ Corp, our team's API
+response time degraded to 5+ seconds, affecting 10,000 users.
+
+<strong>Task:</strong> I was tasked with identifying and fixing the performance
+bottleneck within 2 days before the product launch.
+
+<strong>Action:</strong>
+- I profiled the application and identified N+1 query problem
+- Implemented query optimization using JOIN instead of separate queries
+- Added Redis caching for frequently accessed data
+- Set up monitoring with alerts for response times
+
+<strong>Result:</strong>
+- Reduced response time from 5s to 200ms (96% improvement)
+- Launch proceeded on schedule
+- Implemented monitoring prevented future issues
+- Learned importance of performance testing early</pre>
+    </div>
+
+    <h3>Common Behavioral Questions</h3>
+    <div class="box box-remember">
+      <span class="box-title">💬 Prepare Stories For These</span>
+      
+      <h4>Leadership</h4>
+      <ul>
+        <li>Tell me about a time you led a team</li>
+        <li>Describe a time you had to make a difficult decision</li>
+        <li>How do you motivate team members?</li>
+      </ul>
+
+      <h4>Problem Solving</h4>
+      <ul>
+        <li>Describe a complex technical problem you solved</li>
+        <li>Tell me about a time you failed</li>
+        <li>How do you handle ambiguity?</li>
+      </ul>
+
+      <h4>Teamwork</h4>
+      <ul>
+        <li>Describe a conflict with a team member</li>
+        <li>Tell me about working with a difficult person</li>
+        <li>Give an example of collaboration</li>
+      </ul>
+
+      <h4>Growth</h4>
+      <ul>
+        <li>Tell me about receiving critical feedback</li>
+        <li>Describe a time you learned new technology quickly</li>
+        <li>What's your biggest weakness?</li>
+      </ul>
+
+      <h4>Company-Specific Values</h4>
+      <ul>
+        <li>Amazon: Leadership Principles (14 total)</li>
+        <li>Google: Googleyness and Leadership</li>
+        <li>Meta: Move Fast, Be Bold</li>
+        <li>Microsoft: Growth Mindset</li>
+      </ul>
+    </div>
+
+    <h3>Preparing Your Stories</h3>
+    <div class="box box-practice">
+      <span class="box-title">📝 Story Preparation Matrix</span>
+      <p>Prepare 5-7 stories that cover multiple categories:</p>
+      
+      <table>
+        <tr>
+          <th>Story</th>
+          <th>Situation</th>
+          <th>Categories</th>
+        </tr>
+        <tr>
+          <td>Story 1</td>
+          <td>Team project with conflict</td>
+          <td>Teamwork, Conflict, Leadership</td>
+        </tr>
+        <tr>
+          <td>Story 2</td>
+          <td>Technical challenge solved</td>
+          <td>Problem Solving, Learning</td>
+        </tr>
+        <tr>
+          <td>Story 3</td>
+          <td>Failed project/mistake</td>
+          <td>Failure, Growth, Resilience</td>
+        </tr>
+        <tr>
+          <td>Story 4</td>
+          <td>Led initiative</td>
+          <td>Leadership, Initiative, Impact</td>
+        </tr>
+        <tr>
+          <td>Story 5</td>
+          <td>Tight deadline pressure</td>
+          <td>Time Management, Priority</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Part 5: Company-Specific Tips -->
+    <h2><span class="icon">🏢</span>Part 5: Company-Specific Preparation</h2>
+
+    <div class="box box-example">
+      <span class="box-title">🎯 FAANG+ Interview Characteristics</span>
+      
+      <h4>Google</h4>
+      <ul>
+        <li><strong>Focus:</strong> Algorithm efficiency, system design</li>
+        <li><strong>Rounds:</strong> 4-5 technical (45 min each)</li>
+        <li><strong>Tips:</strong> Optimize everything, discuss trade-offs</li>
+        <li><strong>Unique:</strong> "Googleyness" round - cultural fit</li>
+        <li><strong>Practice:</strong> LeetCode Medium/Hard, system design</li>
+      </ul>
+
+      <h4>Amazon</h4>
+      <ul>
+        <li><strong>Focus:</strong> Leadership Principles, practical problems</li>
+        <li><strong>Rounds:</strong> 1 online assessment + 4-5 interviews</li>
+        <li><strong>Tips:</strong> Know all 14 Leadership Principles with examples</li>
+        <li><strong>Unique:</strong> Heavy emphasis on behavioral (50%)</li>
+        <li><strong>Practice:</strong> LeetCode Medium, prepare LP stories</li>
+      </ul>
+
+      <h4>Meta (Facebook)</h4>
+      <ul>
+        <li><strong>Focus:</strong> Problem solving speed, communication</li>
+        <li><strong>Rounds:</strong> 2 phone screens + onsite (4-5 rounds)</li>
+        <li><strong>Tips:</strong> Code quickly, explain clearly</li>
+        <li><strong>Unique:</strong> Behavioral focuses on "Move Fast"</li>
+        <li><strong>Practice:</strong> LeetCode Medium, timed practice</li>
+      </ul>
+
+      <h4>Microsoft</h4>
+      <ul>
+        <li><strong>Focus:</strong> Clean code, problem solving, design</li>
+        <li><strong>Rounds:</strong> 1 phone screen + 4-5 onsite</li>
+        <li><strong>Tips:</strong> Write production-quality code</li>
+        <li><strong>Unique:</strong> Growth mindset evaluation</li>
+        <li><strong>Practice:</strong> LeetCode Easy/Medium, OOP design</li>
+      </ul>
+
+      <h4>Apple</h4>
+      <ul>
+        <li><strong>Focus:</strong> Product sense, attention to detail</li>
+        <li><strong>Rounds:</strong> Phone screen + team match + 6-8 onsite</li>
+        <li><strong>Tips:</strong> Know their products, focus on UX</li>
+        <li><strong>Unique:</strong> Deep technical dives into past projects</li>
+        <li><strong>Practice:</strong> Domain-specific prep (iOS, ML, etc.)</li>
+      </ul>
+    </div>
+
+    <!-- Part 6: Study Plan -->
+    <h2><span class="icon">📅</span>Part 6: Study Plans</h2>
+
+    <h3>8-Week Interview Preparation Plan</h3>
+    <div class="box box-practice">
+      <span class="box-title">📚 Comprehensive Study Schedule</span>
+      
+      <h4>Weeks 1-2: Foundation Review</h4>
+      <ul>
+        <li><strong>Data Structures:</strong> Arrays, LinkedLists, Stacks, Queues, Hash Tables</li>
+        <li><strong>Algorithms:</strong> Binary Search, Two Pointers, Sliding Window</li>
+        <li><strong>Practice:</strong> 2-3 Easy problems daily (LeetCode)</li>
+        <li><strong>Daily Time:</strong> 2-3 hours</li>
+      </ul>
+
+      <h4>Weeks 3-4: Intermediate Topics</h4>
+      <ul>
+        <li><strong>Data Structures:</strong> Trees (BST, traversals), Heaps, Graphs</li>
+        <li><strong>Algorithms:</strong> DFS, BFS, Sorting algorithms</li>
+        <li><strong>Practice:</strong> 2-3 Medium problems daily</li>
+        <li><strong>Daily Time:</strong> 3-4 hours</li>
+      </ul>
+
+      <h4>Weeks 5-6: Advanced Topics & DP</h4>
+      <ul>
+        <li><strong>Topics:</strong> Dynamic Programming, Backtracking, Greedy</li>
+        <li><strong>Patterns:</strong> Top K Elements, Merge Intervals, Fast/Slow Pointers</li>
+        <li><strong>Practice:</strong> 2 Medium + 1 Hard daily</li>
+        <li><strong>System Design:</strong> Study 1 design per week</li>
+        <li><strong>Daily Time:</strong> 4-5 hours</li>
+      </ul>
+
+      <h4>Week 7: Mock Interviews & Review</h4>
+      <ul>
+        <li><strong>Mock Interviews:</strong> 3-4 full interviews (Pramp, Interviewing.io)</li>
+        <li><strong>Review:</strong> Revisit difficult problems</li>
+        <li><strong>Behavioral:</strong> Practice STAR stories</li>
+        <li><strong>Daily Time:</strong> 3-4 hours</li>
+      </ul>
+
+      <h4>Week 8: Final Polish</h4>
+      <ul>
+        <li><strong>Company Focus:</strong> Research target companies</li>
+        <li><strong>Practice:</strong> Company-tagged problems</li>
+        <li><strong>System Design:</strong> Practice common designs</li>
+        <li><strong>Behavioral:</strong> Refine stories for company values</li>
+        <li><strong>Daily Time:</strong> 2-3 hours</li>
+      </ul>
+    </div>
+
+    <h3>4-Week Intensive Plan</h3>
+    <div class="box box-practice">
+      <span class="box-title">⚡ Fast-Track Preparation</span>
+      <p>For experienced developers or those with time constraints:</p>
+      
+      <h4>Week 1: Pattern Recognition</h4>
+      <ul>
+        <li>Study all 14 patterns (2 per day)</li>
+        <li>Solve 1-2 problems per pattern</li>
+        <li>30-40 problems total</li>
+      </ul>
+
+      <h4>Week 2: Topic Deep-Dive</h4>
+      <ul>
+        <li>Focus on weak areas</li>
+        <li>Solve 3-4 Medium problems daily</li>
+        <li>Begin system design study</li>
+      </ul>
+
+      <h4>Week 3: Practice & Mock</h4>
+      <ul>
+        <li>Daily mock interviews</li>
+        <li>Timed problem solving</li>
+        <li>Review mistakes thoroughly</li>
+      </ul>
+
+      <h4>Week 4: Company Prep</h4>
+      <ul>
+        <li>Company-specific problems</li>
+        <li>Behavioral preparation</li>
+        <li>Final system design review</li>
+      </ul>
+    </div>
+
+    <!-- Part 7: Resources -->
+    <h2><span class="icon">📚</span>Part 7: Essential Resources</h2>
+
+    <div class="box box-example">
+      <span class="box-title">🔗 Recommended Resources</span>
+      
+      <h4>Coding Practice</h4>
+      <ul>
+        <li><strong>LeetCode:</strong> Primary practice platform (2000+ problems)</li>
+        <li><strong>HackerRank:</strong> Interview preparation kits</li>
+        <li><strong>AlgoExpert:</strong> Curated problems with video solutions</li>
+        <li><strong>Codeforces:</strong> Competitive programming</li>
+        <li><strong>Project Euler:</strong> Mathematical problems</li>
+      </ul>
+
+      <h4>System Design</h4>
+      <ul>
+        <li><strong>System Design Primer (GitHub):</strong> Comprehensive guide</li>
+        <li><strong>Grokking the System Design:</strong> Interactive course</li>
+        <li><strong>Designing Data-Intensive Applications:</strong> Book by Martin Kleppmann</li>
+        <li><strong>ByteByteGo:</strong> System design videos and newsletter</li>
+      </ul>
+
+      <h4>Mock Interviews</h4>
+      <ul>
+        <li><strong>Pramp:</strong> Free peer mock interviews</li>
+        <li><strong>Interviewing.io:</strong> Anonymous interviews with engineers</li>
+        <li><strong>LeetCode Mock:</strong> Company-specific simulations</li>
+      </ul>
+
+      <h4>Books</h4>
+      <ul>
+        <li><strong>Cracking the Coding Interview:</strong> Classic interview prep</li>
+        <li><strong>Elements of Programming Interviews:</strong> Advanced problems</li>
+        <li><strong>Introduction to Algorithms (CLRS):</strong> Algorithm theory</li>
+      </ul>
+
+      <h4>YouTube Channels</h4>
+      <ul>
+        <li><strong>NeetCode:</strong> LeetCode solutions explained</li>
+        <li><strong>Tech Interview Pro:</strong> Interview strategies</li>
+        <li><strong>Back to Back SWE:</strong> Algorithm explanations</li>
+        <li><strong>Gaurav Sen:</strong> System design</li>
+      </ul>
+    </div>
+
+    <!-- Part 8: Final Tips -->
+    <h2><span class="icon">💡</span>Part 8: Final Interview Tips</h2>
+
+    <div class="box box-remember">
+      <span class="box-title">🎯 The Night Before</span>
+      <ul>
+        <li>✅ Review your stories (behavioral)</li>
+        <li>✅ Solve 1-2 easy warm-up problems</li>
+        <li>✅ Review common patterns</li>
+        <li>✅ Prepare questions for interviewer</li>
+        <li>✅ Get good sleep (8 hours)</li>
+        <li>❌ Don't cram new topics</li>
+        <li>❌ Don't solve hard problems</li>
+        <li>❌ Don't stay up late</li>
+      </ul>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">⏰ Day of Interview</span>
+      
+      <h4>Before the Interview</h4>
+      <ul>
+        <li>Test your setup (camera, mic, internet) 30 min early</li>
+        <li>Have water, pen, paper ready</li>
+        <li>Close all distracting tabs/apps</li>
+        <li>Do a 5-minute warm-up problem</li>
+        <li>Review your resume</li>
+      </ul>
+
+      <h4>During the Interview</h4>
+      <ul>
+        <li>Smile and be friendly</li>
+        <li>Listen carefully to the question</li>
+        <li>Think out loud</li>
+        <li>Ask clarifying questions</li>
+        <li>Test your code with examples</li>
+        <li>Stay calm if stuck</li>
+      </ul>
+
+      <h4>After the Interview</h4>
+      <ul>
+        <li>Send thank you email within 24 hours</li>
+        <li>Write down problems you solved</li>
+        <li>Note what went well and what didn't</li>
+        <li>Don't overthink it - focus on next round</li>
+      </ul>
+    </div>
+
+    <div class="box box-warning">
+      <span class="box-title">⚠️ Common Pitfalls to Avoid</span>
+      <ul>
+        <li>❌ Starting to code immediately without discussion</li>
+        <li>❌ Not testing your code</li>
+        <li>❌ Giving up when stuck</li>
+        <li>❌ Writing messy, unreadable code</li>
+        <li>❌ Not explaining your thought process</li>
+        <li>❌ Ignoring hints from interviewer</li>
+        <li>❌ Memorizing solutions instead of understanding</li>
+        <li>❌ Not asking about edge cases</li>
+        <li>❌ Poor time management</li>
+        <li>❌ Negative attitude or complaining</li>
+      </ul>
+    </div>
+
+    <div class="box box-practice">
+      <span class="box-title">❓ Questions to Ask Interviewer</span>
+      
+      <h4>About the Role</h4>
+      <ul>
+        <li>What does a typical day look like?</li>
+        <li>What technologies does the team use?</li>
+        <li>What are the biggest challenges?</li>
+        <li>How is success measured?</li>
+      </ul>
+
+      <h4>About the Team</h4>
+      <ul>
+        <li>How large is the team?</li>
+        <li>What's the team culture like?</li>
+        <li>How does the team collaborate?</li>
+        <li>What's the experience level of team members?</li>
+      </ul>
+
+      <h4>About Growth</h4>
+      <ul>
+        <li>What learning opportunities are available?</li>
+        <li>How do you support career development?</li>
+        <li>What's the promotion process?</li>
+        <li>Do you have mentorship programs?</li>
+      </ul>
+
+      <h4>About the Company</h4>
+      <ul>
+        <li>What's the company's vision?</li>
+        <li>How do you make technical decisions?</li>
+        <li>What's the work-life balance like?</li>
+        <li>What makes you excited about working here?</li>
+      </ul>
+    </div>
+
+    <!-- Conclusion -->
+    <h2><span class="icon">🎓</span>Conclusion</h2>
+
+    <p>
+      Congratulations on completing all six modules! You've built a comprehensive foundation in Python, data structures, algorithms, and interview preparation. This knowledge positions you for success in technical interviews and your software engineering career.
+    </p>
+
+    <div class="box">
+      <span class="box-title">🎯 Your Journey Summary</span>
+      <ul>
+        <li>✅ <strong>Module 1:</strong> Python Fundamentals - Variables, loops, functions, data structures</li>
+        <li>✅ <strong>Module 2:</strong> OOP & Pre-DSA - Classes, inheritance, polymorphism, recursion</li>
+        <li>✅ <strong>Module 3:</strong> Linear Data Structures - Arrays, linked lists, stacks, queues</li>
+        <li>✅ <strong>Module 4:</strong> Advanced Data Structures - Trees, heaps, graphs, hash tables</li>
+        <li>✅ <strong>Module 5:</strong> Algorithms - Sorting, searching, DP, greedy, divide & conquer</li>
+        <li>✅ <strong>Module 6:</strong> Problem-Solving & Interviews - Patterns, frameworks, system design</li>
+      </ul>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">🚀 Next Steps</span>
+      
+      <h4>Immediate (This Week)</h4>
+      <ol>
+        <li>Create accounts on LeetCode, HackerRank</li>
+        <li>Solve 1 Easy problem to get started</li>
+        <li>Set up mock interview on Pramp</li>
+        <li>Update your resume with projects</li>
+      </ol>
+
+      <h4>Short Term (This Month)</h4>
+      <ol>
+        <li>Complete 50 problems (varied difficulty)</li>
+        <li>Study 3-4 system design problems</li>
+        <li>Prepare 5-7 behavioral stories</li>
+        <li>Start applying to companies</li>
+      </ol>
+
+      <h4>Long Term (3-6 Months)</h4>
+      <ol>
+        <li>Solve 200+ problems total</li>
+        <li>Complete 10+ mock interviews</li>
+        <li>Master all coding patterns</li>
+        <li>Build portfolio projects</li>
+        <li>Network with engineers</li>
+        <li>Ace your interviews!</li>
+      </ol>
+    </div>
+
+    <div class="box box-remember">
+      <span class="box-title">💭 Final Words of Wisdom</span>
+      <p><strong>Consistency Over Intensity:</strong> Daily practice for 1-2 hours beats weekend marathons. Build a sustainable routine.</p>
+      <p><strong>Quality Over Quantity:</strong> Deeply understand 100 problems rather than superficially solve 500. Review and revisit.</p>
+      <p><strong>Learn From Failures:</strong> Every rejected interview teaches you something. Analyze, improve, and try again.</p>
+      <p><strong>Stay Curious:</strong> Technology evolves rapidly. Keep learning new patterns, tools, and techniques throughout your career.</p>
+      <p><strong>Help Others:</strong> Explaining concepts to others solidifies your own understanding. Contribute to communities.</p>
+      <p><strong>Believe in Yourself:</strong> You've completed a comprehensive course. You have the knowledge. Now build the confidence through practice.</p>
+    </div>
+
+    <div class="summary-box">
+      <h3>The Complete Coding Interview Checklist</h3>
+      
+      <h4>Knowledge</h4>
+      <ul>
+        <li>☐ Understand all major data structures</li>
+        <li>☐ Know time/space complexity of operations</li>
+        <li>☐ Master 14 essential coding patterns</li>
+        <li>☐ Understand common algorithms</li>
+        <li>☐ Know system design fundamentals</li>
+      </ul>
+
+      <h4>Practice</h4>
+      <ul>
+        <li>☐ Solve 150+ LeetCode problems</li>
+        <li>☐ Complete 10+ mock interviews</li>
+        <li>☐ Practice explaining solutions</li>
+        <li>☐ Time yourself on problems</li>
+        <li>☐ Review and redo difficult problems</li>
+      </ul>
+
+      <h4>Preparation</h4>
+      <ul>
+        <li>☐ Research target companies</li>
+        <li>☐ Prepare behavioral stories (STAR)</li>
+        <li>☐ Polish resume and portfolio</li>
+        <li>☐ Prepare questions for interviewer</li>
+        <li>☐ Set up interview environment</li>
+      </ul>
+
+      <h4>During Interview</h4>
+      <ul>
+        <li>☐ Listen carefully and ask questions</li>
+        <li>☐ Work through examples</li>
+        <li>☐ Explain approach before coding</li>
+        <li>☐ Write clean, tested code</li>
+        <li>☐ Analyze complexity</li>
+        <li>☐ Communicate throughout</li>
+      </ul>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; padding: 20px; border-top: 2px solid #2c3e50;">
+      <p style="font-size: 14pt; color: #1a5490; font-weight: bold;">
+        "The expert in anything was once a beginner."
+      </p>
+      <p style="font-size: 12pt; color: #566573; margin-top: 20px;">
+        <strong>You've Got This! Go Ace Those Interviews! 🎯🚀💻</strong>
+      </p>
+      <p style="font-size: 11pt; color: #7f8c8d; margin-top: 15px; font-style: italic;">
+        Remember: Every engineer at Google, Meta, Amazon, Microsoft, and Apple started exactly where you are now.
+        With dedication and practice, you'll get there too.
+      </p>
+    </div>
+
+</body>
+</html>

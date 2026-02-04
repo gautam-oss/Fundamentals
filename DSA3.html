@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Module 5 - Algorithms</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <style>
+      body {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 40px 80px;
+        font-family: 'Arial', 'Helvetica', sans-serif;
+        color: #000000;
+        background-color: #ffffff;
+        line-height: 1.6;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        color: #2e4053;
+        margin-bottom: 0.5rem;
+        font-family: 'Arial', sans-serif;
+      }
+
+      h1 {
+        font-size: 24pt;
+        border-bottom: 3px solid #2e4053;
+        padding-bottom: 10px;
+        text-align: center;
+        margin-top: 0;
+        color: #1a5490;
+      }
+
+      h2 {
+        font-size: 16pt;
+        color: #1f618d;
+        margin-top: 30px;
+        border-bottom: 2px solid #d6dbdf;
+        padding-bottom: 5px;
+      }
+
+      h3 {
+        font-size: 13pt;
+        color: #283747;
+        margin-top: 20px;
+        font-weight: bold;
+      }
+
+      h4 {
+        font-size: 11pt;
+        color: #34495e;
+        margin-top: 15px;
+        font-weight: bold;
+      }
+
+      p, li {
+        font-size: 11pt;
+        text-align: justify;
+      }
+
+      ul, ol {
+        margin-bottom: 15px;
+        margin-left: 20px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      .box {
+        border: 2px solid #3498db;
+        padding: 15px;
+        margin: 15px 0;
+        background-color: #ebf5fb;
+        border-radius: 5px;
+      }
+
+      .box-practice {
+        border: 2px solid #16a085;
+        background-color: #e8f8f5;
+      }
+
+      .box-example {
+        border: 2px solid #9b59b6;
+        background-color: #f4ecf7;
+      }
+
+      .box-remember {
+        border: 2px solid #e67e22;
+        background-color: #fef5e7;
+      }
+
+      .box-warning {
+        border: 2px solid #e74c3c;
+        background-color: #fadbd8;
+      }
+
+      .box-title {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 10px;
+        font-size: 11pt;
+        color: #2c3e50;
+      }
+
+      pre {
+        background-color: #f4f6f7;
+        border: 1px solid #d5d8dc;
+        padding: 12px;
+        font-family: 'Consolas', 'Courier New', monospace;
+        font-size: 10pt;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        border-radius: 4px;
+        margin: 10px 0;
+      }
+
+      code {
+        font-family: 'Consolas', 'Courier New', monospace;
+        background-color: #f4f6f7;
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-size: 10pt;
+        color: #c0392b;
+      }
+
+      .icon {
+        font-family: 'Segoe UI Emoji', sans-serif;
+        margin-right: 5px;
+      }
+
+      .meta-header {
+        text-align: center;
+        font-size: 12pt;
+        color: #566573;
+        margin-bottom: 40px;
+        font-style: italic;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        font-size: 10pt;
+      }
+
+      th, td {
+        border: 1px solid #000;
+        padding: 10px;
+        text-align: left;
+      }
+
+      th {
+        background-color: #3498db;
+        color: white;
+        font-weight: bold;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f2f2f2;
+      }
+
+      .summary-box {
+        border: 3px solid #2c3e50;
+        background-color: #ecf0f1;
+        padding: 20px;
+        margin: 30px 0;
+      }
+
+      .complexity-table {
+        font-size: 9pt;
+      }
+
+      .complexity-table th {
+        background-color: #2c3e50;
+      }
+    </style>
+</head>
+<body>
+    <h1>⚡ Python Module 5: Algorithms</h1>
+    <div class="meta-header">Sorting · Searching · Dynamic Programming · Greedy · Divide & Conquer · Graph Algorithms</div>
+
+    <div class="box box-remember">
+      <span class="box-title">📋 Module Overview</span>
+      <p><strong>Prerequisites:</strong> Completion of Module 4 (Advanced Data Structures)</p>
+      <p><strong>Goal:</strong> Master fundamental and advanced algorithms for problem-solving</p>
+      <p><strong>What You'll Learn:</strong></p>
+      <ul>
+        <li>Sorting Algorithms (Bubble, Selection, Insertion, Merge, Quick, Heap)</li>
+        <li>Searching Algorithms (Linear, Binary, Ternary)</li>
+        <li>Dynamic Programming (Memoization, Tabulation)</li>
+        <li>Greedy Algorithms</li>
+        <li>Divide and Conquer Strategy</li>
+        <li>Backtracking and Advanced Graph Algorithms</li>
+        <li>Algorithm Design and Optimization Techniques</li>
+      </ul>
+    </div>
+
+    <!-- Part 1: Sorting Algorithms -->
+    <h2><span class="icon">🔀</span>Part 1: Sorting Algorithms</h2>
+
+    <h3>Why Learn Sorting?</h3>
+    <p>
+      Sorting is fundamental to computer science. Many algorithms require sorted data to work efficiently. Understanding sorting helps you grasp algorithm design principles and complexity analysis.
+    </p>
+
+    <h3>Simple Sorting Algorithms - O(n²)</h3>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Bubble Sort</span>
+      <p>Repeatedly swap adjacent elements if they're in wrong order. Largest element "bubbles up" to the end.</p>
+      <pre>def bubble_sort(arr):
+    """Bubble Sort - O(n²) time, O(1) space"""
+    n = len(arr)
+    
+    for i in range(n):
+        # Flag to optimize (stop if no swaps)
+        swapped = False
+        
+        # Last i elements are already sorted
+        for j in range(n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+                swapped = True
+        
+        # If no swaps, array is sorted
+        if not swapped:
+            break
+    
+    return arr
+
+# Usage
+arr = [64, 34, 25, 12, 22, 11, 90]
+print(bubble_sort(arr))  # [11, 12, 22, 25, 34, 64, 90]
+
+# Best case: O(n) when already sorted
+# Average case: O(n²)
+# Worst case: O(n²)
+# Space: O(1)
+# Stable: Yes</pre>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Selection Sort</span>
+      <p>Find minimum element and place it at the beginning. Repeat for remaining elements.</p>
+      <pre>def selection_sort(arr):
+    """Selection Sort - O(n²) time, O(1) space"""
+    n = len(arr)
+    
+    for i in range(n):
+        # Find minimum in unsorted portion
+        min_idx = i
+        for j in range(i + 1, n):
+            if arr[j] < arr[min_idx]:
+                min_idx = j
+        
+        # Swap minimum with first unsorted element
+        arr[i], arr[min_idx] = arr[min_idx], arr[i]
+    
+    return arr
+
+# Usage
+arr = [64, 25, 12, 22, 11]
+print(selection_sort(arr))  # [11, 12, 22, 25, 64]
+
+# All cases: O(n²)
+# Space: O(1)
+# Stable: No (can be made stable with modifications)</pre>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Insertion Sort</span>
+      <p>Build sorted array one element at a time by inserting elements in correct position.</p>
+      <pre>def insertion_sort(arr):
+    """Insertion Sort - O(n²) time, O(1) space"""
+    for i in range(1, len(arr)):
+        key = arr[i]
+        j = i - 1
+        
+        # Move elements greater than key one position ahead
+        while j >= 0 and arr[j] > key:
+            arr[j + 1] = arr[j]
+            j -= 1
+        
+        arr[j + 1] = key
+    
+    return arr
+
+# Usage
+arr = [12, 11, 13, 5, 6]
+print(insertion_sort(arr))  # [5, 6, 11, 12, 13]
+
+# Best case: O(n) when nearly sorted
+# Average case: O(n²)
+# Worst case: O(n²)
+# Space: O(1)
+# Stable: Yes
+# Good for small arrays or nearly sorted data</pre>
+    </div>
+
+    <h3>Efficient Sorting Algorithms - O(n log n)</h3>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Merge Sort</span>
+      <p>Divide array in half, recursively sort both halves, then merge them.</p>
+      <pre>def merge_sort(arr):
+    """Merge Sort - O(n log n) time, O(n) space"""
+    if len(arr) <= 1:
+        return arr
+    
+    # Divide
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+    
+    # Conquer (merge)
+    return merge(left, right)
+
+def merge(left, right):
+    """Merge two sorted arrays"""
+    result = []
+    i = j = 0
+    
+    # Compare and merge
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    
+    # Add remaining elements
+    result.extend(left[i:])
+    result.extend(right[j:])
+    
+    return result
+
+# Usage
+arr = [38, 27, 43, 3, 9, 82, 10]
+print(merge_sort(arr))  # [3, 9, 10, 27, 38, 43, 82]
+
+# All cases: O(n log n)
+# Space: O(n)
+# Stable: Yes
+# Great for linked lists and large datasets</pre>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Quick Sort</span>
+      <p>Pick a pivot, partition array around it, recursively sort partitions.</p>
+      <pre>def quick_sort(arr, low=0, high=None):
+    """Quick Sort - O(n log n) average, O(n²) worst"""
+    if high is None:
+        high = len(arr) - 1
+    
+    if low < high:
+        # Partition and get pivot index
+        pivot_idx = partition(arr, low, high)
+        
+        # Recursively sort left and right
+        quick_sort(arr, low, pivot_idx - 1)
+        quick_sort(arr, pivot_idx + 1, high)
+    
+    return arr
+
+def partition(arr, low, high):
+    """Partition array around pivot"""
+    pivot = arr[high]  # Choose last element as pivot
+    i = low - 1        # Index of smaller element
+    
+    for j in range(low, high):
+        if arr[j] <= pivot:
+            i += 1
+            arr[i], arr[j] = arr[j], arr[i]
+    
+    # Place pivot in correct position
+    arr[i + 1], arr[high] = arr[high], arr[i + 1]
+    return i + 1
+
+# Usage
+arr = [10, 7, 8, 9, 1, 5]
+print(quick_sort(arr))  # [1, 5, 7, 8, 9, 10]
+
+# Best case: O(n log n)
+# Average case: O(n log n)
+# Worst case: O(n²) - when already sorted
+# Space: O(log n) - recursion stack
+# Stable: No
+# In-place: Yes
+# Fastest in practice for most cases</pre>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Heap Sort</span>
+      <p>Build max-heap, repeatedly extract maximum and place at end.</p>
+      <pre>def heap_sort(arr):
+    """Heap Sort - O(n log n) time, O(1) space"""
+    n = len(arr)
+    
+    # Build max heap
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+    
+    # Extract elements from heap one by one
+    for i in range(n - 1, 0, -1):
+        arr[0], arr[i] = arr[i], arr[0]  # Swap
+        heapify(arr, i, 0)
+    
+    return arr
+
+def heapify(arr, n, i):
+    """Maintain max-heap property"""
+    largest = i
+    left = 2 * i + 1
+    right = 2 * i + 2
+    
+    if left < n and arr[left] > arr[largest]:
+        largest = left
+    
+    if right < n and arr[right] > arr[largest]:
+        largest = right
+    
+    if largest != i:
+        arr[i], arr[largest] = arr[largest], arr[i]
+        heapify(arr, n, largest)
+
+# Usage
+arr = [12, 11, 13, 5, 6, 7]
+print(heap_sort(arr))  # [5, 6, 7, 11, 12, 13]
+
+# All cases: O(n log n)
+# Space: O(1)
+# Stable: No
+# In-place: Yes</pre>
+    </div>
+
+    <h3>Sorting Algorithm Comparison</h3>
+    <table class="complexity-table">
+      <tr>
+        <th>Algorithm</th>
+        <th>Best</th>
+        <th>Average</th>
+        <th>Worst</th>
+        <th>Space</th>
+        <th>Stable</th>
+        <th>When to Use</th>
+      </tr>
+      <tr>
+        <td>Bubble Sort</td>
+        <td>O(n)</td>
+        <td>O(n²)</td>
+        <td>O(n²)</td>
+        <td>O(1)</td>
+        <td>Yes</td>
+        <td>Teaching, small arrays</td>
+      </tr>
+      <tr>
+        <td>Selection Sort</td>
+        <td>O(n²)</td>
+        <td>O(n²)</td>
+        <td>O(n²)</td>
+        <td>O(1)</td>
+        <td>No</td>
+        <td>Small arrays, minimize swaps</td>
+      </tr>
+      <tr>
+        <td>Insertion Sort</td>
+        <td>O(n)</td>
+        <td>O(n²)</td>
+        <td>O(n²)</td>
+        <td>O(1)</td>
+        <td>Yes</td>
+        <td>Nearly sorted, small arrays</td>
+      </tr>
+      <tr>
+        <td>Merge Sort</td>
+        <td>O(n log n)</td>
+        <td>O(n log n)</td>
+        <td>O(n log n)</td>
+        <td>O(n)</td>
+        <td>Yes</td>
+        <td>Linked lists, stable sort needed</td>
+      </tr>
+      <tr>
+        <td>Quick Sort</td>
+        <td>O(n log n)</td>
+        <td>O(n log n)</td>
+        <td>O(n²)</td>
+        <td>O(log n)</td>
+        <td>No</td>
+        <td>General purpose, arrays</td>
+      </tr>
+      <tr>
+        <td>Heap Sort</td>
+        <td>O(n log n)</td>
+        <td>O(n log n)</td>
+        <td>O(n log n)</td>
+        <td>O(1)</td>
+        <td>No</td>
+        <td>Guaranteed O(n log n), in-place</td>
+      </tr>
+    </table>
+
+    <div class="box box-practice">
+      <span class="box-title">✅ Sorting Practice Problems</span>
+      <ol>
+        <li>Sort array of 0s, 1s, and 2s (Dutch National Flag)</li>
+        <li>Sort array by frequency of elements</li>
+        <li>Merge k sorted arrays</li>
+        <li>Find kth largest/smallest element (QuickSelect)</li>
+        <li>Sort nearly sorted array (k-sorted)</li>
+        <li>Custom comparator sorting (objects by multiple fields)</li>
+      </ol>
+    </div>
+
+    <!-- Part 2: Searching Algorithms -->
+    <h2><span class="icon">🔍</span>Part 2: Searching Algorithms</h2>
+
+    <h3>Linear Search</h3>
+    <div class="box box-example">
+      <span class="box-title">🔧 Linear Search</span>
+      <pre>def linear_search(arr, target):
+    """Linear Search - O(n) time, O(1) space"""
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+
+# Usage
+arr = [10, 20, 30, 40, 50]
+print(linear_search(arr, 30))  # 2
+print(linear_search(arr, 60))  # -1
+
+# Time: O(n)
+# Space: O(1)
+# Works on unsorted arrays</pre>
+    </div>
+
+    <h3>Binary Search</h3>
+    <div class="box box-example">
+      <span class="box-title">🔧 Binary Search (Iterative)</span>
+      <pre>def binary_search(arr, target):
+    """Binary Search - O(log n) time, O(1) space"""
+    left, right = 0, len(arr) - 1
+    
+    while left <= right:
+        mid = left + (right - left) // 2  # Avoid overflow
+        
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    
+    return -1
+
+# Usage
+arr = [1, 3, 5, 7, 9, 11, 13, 15]
+print(binary_search(arr, 7))   # 3
+print(binary_search(arr, 10))  # -1
+
+# Time: O(log n)
+# Space: O(1)
+# Requires sorted array</pre>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Binary Search (Recursive)</span>
+      <pre>def binary_search_recursive(arr, target, left=0, right=None):
+    """Binary Search Recursive - O(log n) time, O(log n) space"""
+    if right is None:
+        right = len(arr) - 1
+    
+    if left > right:
+        return -1
+    
+    mid = left + (right - left) // 2
+    
+    if arr[mid] == target:
+        return mid
+    elif arr[mid] < target:
+        return binary_search_recursive(arr, target, mid + 1, right)
+    else:
+        return binary_search_recursive(arr, target, left, mid - 1)
+
+# Usage
+arr = [2, 4, 6, 8, 10, 12, 14]
+print(binary_search_recursive(arr, 8))  # 3</pre>
+    </div>
+
+    <h3>Binary Search Variations</h3>
+    <div class="box box-example">
+      <span class="box-title">🔧 Binary Search Templates</span>
+      <pre># Template 1: Find exact value
+def binary_search_template1(arr, target):
+    """Standard binary search"""
+    left, right = 0, len(arr) - 1
+    
+    while left <= right:
+        mid = left + (right - left) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    
+    return -1
+
+# Template 2: Find first occurrence
+def find_first_occurrence(arr, target):
+    """Find leftmost occurrence"""
+    left, right = 0, len(arr) - 1
+    result = -1
+    
+    while left <= right:
+        mid = left + (right - left) // 2
+        if arr[mid] == target:
+            result = mid
+            right = mid - 1  # Continue searching left
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    
+    return result
+
+# Template 3: Find last occurrence
+def find_last_occurrence(arr, target):
+    """Find rightmost occurrence"""
+    left, right = 0, len(arr) - 1
+    result = -1
+    
+    while left <= right:
+        mid = left + (right - left) // 2
+        if arr[mid] == target:
+            result = mid
+            left = mid + 1  # Continue searching right
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    
+    return result
+
+# Template 4: Find insertion position
+def search_insert_position(arr, target):
+    """Find position where target should be inserted"""
+    left, right = 0, len(arr)
+    
+    while left < right:
+        mid = left + (right - left) // 2
+        if arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid
+    
+    return left
+
+# Usage
+arr = [1, 2, 2, 2, 3, 4, 5]
+print(find_first_occurrence(arr, 2))      # 1
+print(find_last_occurrence(arr, 2))       # 3
+print(search_insert_position(arr, 2.5))   # 4</pre>
+    </div>
+
+    <div class="box box-practice">
+      <span class="box-title">✅ Searching Practice Problems</span>
+      <ol>
+        <li>Search in rotated sorted array</li>
+        <li>Find peak element in array</li>
+        <li>Search in 2D sorted matrix</li>
+        <li>Find square root using binary search</li>
+        <li>Find minimum in rotated sorted array</li>
+        <li>First bad version problem</li>
+      </ol>
+    </div>
+
+    <!-- Part 3: Dynamic Programming -->
+    <h2><span class="icon">🧩</span>Part 3: Dynamic Programming (DP)</h2>
+
+    <h3>What is Dynamic Programming?</h3>
+    <p>
+      Dynamic Programming is an optimization technique that solves complex problems by breaking them into simpler subproblems and storing their solutions to avoid redundant computation.
+    </p>
+
+    <div class="box box-example">
+      <span class="box-title">💡 DP Key Concepts</span>
+      <ul>
+        <li><strong>Optimal Substructure:</strong> Solution can be built from optimal solutions of subproblems</li>
+        <li><strong>Overlapping Subproblems:</strong> Same subproblems solved multiple times</li>
+        <li><strong>Memoization (Top-Down):</strong> Store results of subproblems as you compute them</li>
+        <li><strong>Tabulation (Bottom-Up):</strong> Build solution iteratively from smallest subproblem</li>
+      </ul>
+    </div>
+
+    <h3>DP Approach: Fibonacci Example</h3>
+    <div class="box box-example">
+      <span class="box-title">🔧 Fibonacci - From Naive to Optimized</span>
+      <pre># 1. Naive Recursion - O(2^n) - VERY SLOW!
+def fib_naive(n):
+    """Exponential time - avoid for n > 40"""
+    if n <= 1:
+        return n
+    return fib_naive(n - 1) + fib_naive(n - 2)
+
+# 2. Memoization (Top-Down DP) - O(n)
+def fib_memo(n, memo=None):
+    """Top-down with memoization"""
+    if memo is None:
+        memo = {}
+    
+    if n in memo:
+        return memo[n]
+    
+    if n <= 1:
+        return n
+    
+    memo[n] = fib_memo(n - 1, memo) + fib_memo(n - 2, memo)
+    return memo[n]
+
+# 3. Tabulation (Bottom-Up DP) - O(n)
+def fib_tab(n):
+    """Bottom-up with table"""
+    if n <= 1:
+        return n
+    
+    dp = [0] * (n + 1)
+    dp[1] = 1
+    
+    for i in range(2, n + 1):
+        dp[i] = dp[i - 1] + dp[i - 2]
+    
+    return dp[n]
+
+# 4. Space Optimized - O(n) time, O(1) space
+def fib_optimized(n):
+    """Only keep last two values"""
+    if n <= 1:
+        return n
+    
+    prev, curr = 0, 1
+    
+    for _ in range(2, n + 1):
+        prev, curr = curr, prev + curr
+    
+    return curr
+
+# Comparison
+import time
+
+n = 35
+start = time.time()
+result1 = fib_naive(n)
+print(f"Naive: {result1} in {time.time() - start:.4f}s")  # ~2-3 seconds
+
+start = time.time()
+result2 = fib_memo(n)
+print(f"Memo: {result2} in {time.time() - start:.6f}s")   # ~0.0001s
+
+start = time.time()
+result3 = fib_tab(n)
+print(f"Tab: {result3} in {time.time() - start:.6f}s")    # ~0.0001s
+
+start = time.time()
+result4 = fib_optimized(n)
+print(f"Optimized: {result4} in {time.time() - start:.6f}s")  # ~0.00005s</pre>
+    </div>
+
+    <h3>Classic DP Problems</h3>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Climbing Stairs</span>
+      <p>You can climb 1 or 2 steps at a time. How many ways to reach the top?</p>
+      <pre>def climb_stairs(n):
+    """DP: ways to climb n stairs - O(n) time, O(1) space"""
+    if n <= 2:
+        return n
+    
+    # Base cases: 1 way for 1 step, 2 ways for 2 steps
+    prev2, prev1 = 1, 2
+    
+    for i in range(3, n + 1):
+        current = prev1 + prev2
+        prev2, prev1 = prev1, current
+    
+    return prev1
+
+print(climb_stairs(5))  # 8
+# Ways: 1+1+1+1+1, 1+1+1+2, 1+1+2+1, 1+2+1+1, 2+1+1+1, 2+2+1, 2+1+2, 1+2+2</pre>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Coin Change Problem</span>
+      <p>Find minimum number of coins needed to make amount.</p>
+      <pre>def coin_change(coins, amount):
+    """Minimum coins to make amount - O(amount × coins)"""
+    dp = [float('inf')] * (amount + 1)
+    dp[0] = 0  # 0 coins needed for amount 0
+    
+    for coin in coins:
+        for i in range(coin, amount + 1):
+            dp[i] = min(dp[i], dp[i - coin] + 1)
+    
+    return dp[amount] if dp[amount] != float('inf') else -1
+
+print(coin_change([1, 2, 5], 11))  # 3 (5+5+1)
+print(coin_change([2], 3))         # -1 (impossible)
+
+# Variation: Count number of ways
+def coin_change_ways(coins, amount):
+    """Count ways to make amount"""
+    dp = [0] * (amount + 1)
+    dp[0] = 1  # One way to make 0
+    
+    for coin in coins:
+        for i in range(coin, amount + 1):
+            dp[i] += dp[i - coin]
+    
+    return dp[amount]
+
+print(coin_change_ways([1, 2, 5], 5))  # 4 ways</pre>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Longest Common Subsequence (LCS)</span>
+      <p>Find length of longest subsequence common to both strings.</p>
+      <pre>def lcs(text1, text2):
+    """Longest Common Subsequence - O(m × n)"""
+    m, n = len(text1), len(text2)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            if text1[i - 1] == text2[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+    
+    return dp[m][n]
+
+print(lcs("abcde", "ace"))     # 3 (ace)
+print(lcs("abc", "abc"))       # 3 (abc)
+print(lcs("abc", "def"))       # 0
+
+# Get actual subsequence
+def lcs_with_string(text1, text2):
+    """Return the actual LCS string"""
+    m, n = len(text1), len(text2)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    
+    # Fill DP table
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            if text1[i - 1] == text2[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+    
+    # Backtrack to find LCS
+    lcs_str = []
+    i, j = m, n
+    while i > 0 and j > 0:
+        if text1[i - 1] == text2[j - 1]:
+            lcs_str.append(text1[i - 1])
+            i -= 1
+            j -= 1
+        elif dp[i - 1][j] > dp[i][j - 1]:
+            i -= 1
+        else:
+            j -= 1
+    
+    return ''.join(reversed(lcs_str))
+
+print(lcs_with_string("abcde", "ace"))  # "ace"</pre>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 0/1 Knapsack Problem</span>
+      <p>Maximum value with weight constraint (can't take fraction of item).</p>
+      <pre>def knapsack(weights, values, capacity):
+    """0/1 Knapsack - O(n × capacity)"""
+    n = len(weights)
+    dp = [[0] * (capacity + 1) for _ in range(n + 1)]
+    
+    for i in range(1, n + 1):
+        for w in range(1, capacity + 1):
+            # Don't take item i
+            dp[i][w] = dp[i - 1][w]
+            
+            # Take item i if it fits
+            if weights[i - 1] <= w:
+                dp[i][w] = max(
+                    dp[i][w],
+                    dp[i - 1][w - weights[i - 1]] + values[i - 1]
+                )
+    
+    return dp[n][capacity]
+
+weights = [1, 3, 4, 5]
+values = [1, 4, 5, 7]
+capacity = 7
+print(knapsack(weights, values, capacity))  # 9 (items 2 and 3)
+
+# Space optimized version - O(capacity)
+def knapsack_optimized(weights, values, capacity):
+    """Space optimized knapsack"""
+    dp = [0] * (capacity + 1)
+    
+    for i in range(len(weights)):
+        # Traverse backwards to avoid using updated values
+        for w in range(capacity, weights[i] - 1, -1):
+            dp[w] = max(dp[w], dp[w - weights[i]] + values[i])
+    
+    return dp[capacity]</pre>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Longest Increasing Subsequence (LIS)</span>
+      <pre>def longest_increasing_subsequence(nums):
+    """LIS - O(n²) DP solution"""
+    if not nums:
+        return 0
+    
+    n = len(nums)
+    dp = [1] * n  # Each element is a subsequence of length 1
+    
+    for i in range(1, n):
+        for j in range(i):
+            if nums[i] > nums[j]:
+                dp[i] = max(dp[i], dp[j] + 1)
+    
+    return max(dp)
+
+print(longest_increasing_subsequence([10, 9, 2, 5, 3, 7, 101, 18]))  # 4
+
+# Optimized O(n log n) using binary search
+def lis_optimized(nums):
+    """LIS using binary search - O(n log n)"""
+    import bisect
+    
+    sub = []
+    for num in nums:
+        pos = bisect.bisect_left(sub, num)
+        if pos == len(sub):
+            sub.append(num)
+        else:
+            sub[pos] = num
+    
+    return len(sub)</pre>
+    </div>
+
+    <h3>DP Problem-Solving Strategy</h3>
+    <div class="box box-remember">
+      <span class="box-title">🎯 How to Solve DP Problems</span>
+      <ol>
+        <li><strong>Identify if it's DP:</strong> Look for overlapping subproblems and optimal substructure</li>
+        <li><strong>Define state:</strong> What information do you need? (dp[i], dp[i][j], etc.)</li>
+        <li><strong>Find recurrence relation:</strong> How to build solution from smaller problems?</li>
+        <li><strong>Base cases:</strong> What are the simplest cases?</li>
+        <li><strong>Order of computation:</strong> Which subproblems to solve first?</li>
+        <li><strong>Optimize space:</strong> Can you reduce dimensions of DP table?</li>
+      </ol>
+    </div>
+
+    <div class="box box-practice">
+      <span class="box-title">✅ DP Practice Problems</span>
+      <ol>
+        <li>House Robber (can't rob adjacent houses)</li>
+        <li>Edit Distance (min operations to convert string)</li>
+        <li>Partition Equal Subset Sum</li>
+        <li>Maximum Subarray Sum (Kadane's Algorithm)</li>
+        <li>Unique Paths in grid</li>
+        <li>Word Break problem</li>
+        <li>Palindrome Partitioning</li>
+        <li>Egg Drop problem</li>
+      </ol>
+    </div>
+
+    <!-- Part 4: Greedy Algorithms -->
+    <h2><span class="icon">💰</span>Part 4: Greedy Algorithms</h2>
+
+    <h3>What is Greedy?</h3>
+    <p>
+      Greedy algorithms make locally optimal choices at each step, hoping to find a global optimum. They're simpler than DP but don't always guarantee optimal solution.
+    </p>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Activity Selection Problem</span>
+      <p>Select maximum number of non-overlapping activities.</p>
+      <pre>def activity_selection(start, finish):
+    """Select max non-overlapping activities - O(n log n)"""
+    # Create list of (start, finish) and sort by finish time
+    activities = sorted(zip(start, finish), key=lambda x: x[1])
+    
+    selected = [activities[0]]
+    last_finish = activities[0][1]
+    
+    for activity in activities[1:]:
+        if activity[0] >= last_finish:
+            selected.append(activity)
+            last_finish = activity[1]
+    
+    return selected
+
+start = [1, 3, 0, 5, 8, 5]
+finish = [2, 4, 6, 7, 9, 9]
+print(activity_selection(start, finish))
+# [(1, 2), (3, 4), (5, 7), (8, 9)]</pre>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Fractional Knapsack</span>
+      <p>Can take fractions of items (unlike 0/1 knapsack).</p>
+      <pre>def fractional_knapsack(weights, values, capacity):
+    """Fractional knapsack - O(n log n)"""
+    # Calculate value per weight
+    items = [(values[i] / weights[i], weights[i], values[i]) 
+             for i in range(len(weights))]
+    
+    # Sort by value per weight (descending)
+    items.sort(reverse=True)
+    
+    total_value = 0
+    remaining_capacity = capacity
+    
+    for ratio, weight, value in items:
+        if remaining_capacity >= weight:
+            # Take whole item
+            total_value += value
+            remaining_capacity -= weight
+        else:
+            # Take fraction
+            total_value += ratio * remaining_capacity
+            break
+    
+    return total_value
+
+weights = [10, 20, 30]
+values = [60, 100, 120]
+capacity = 50
+print(fractional_knapsack(weights, values, capacity))  # 240</pre>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Huffman Coding</span>
+      <p>Optimal prefix-free coding for data compression.</p>
+      <pre>import heapq
+from collections import defaultdict
+
+class Node:
+    def __init__(self, freq, char=None, left=None, right=None):
+        self.freq = freq
+        self.char = char
+        self.left = left
+        self.right = right
+    
+    def __lt__(self, other):
+        return self.freq < other.freq
+
+def huffman_coding(text):
+    """Generate Huffman codes - O(n log n)"""
+    # Count frequencies
+    freq = defaultdict(int)
+    for char in text:
+        freq[char] += 1
+    
+    # Build heap
+    heap = [Node(f, c) for c, f in freq.items()]
+    heapq.heapify(heap)
+    
+    # Build tree
+    while len(heap) > 1:
+        left = heapq.heappop(heap)
+        right = heapq.heappop(heap)
+        merged = Node(left.freq + right.freq, left=left, right=right)
+        heapq.heappush(heap, merged)
+    
+    # Generate codes
+    root = heap[0]
+    codes = {}
+    
+    def generate_codes(node, code=""):
+        if node.char:
+            codes[node.char] = code
+        else:
+            if node.left:
+                generate_codes(node.left, code + "0")
+            if node.right:
+                generate_codes(node.right, code + "1")
+    
+    generate_codes(root)
+    return codes
+
+text = "huffman coding example"
+codes = huffman_coding(text)
+for char, code in sorted(codes.items()):
+    print(f"{char}: {code}")</pre>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Interval Scheduling</span>
+      <pre>def min_meeting_rooms(intervals):
+    """Minimum meeting rooms needed - O(n log n)"""
+    if not intervals:
+        return 0
+    
+    # Separate start and end times
+    starts = sorted([i[0] for i in intervals])
+    ends = sorted([i[1] for i in intervals])
+    
+    rooms_needed = 0
+    max_rooms = 0
+    i = j = 0
+    
+    while i < len(starts):
+        if starts[i] < ends[j]:
+            rooms_needed += 1
+            max_rooms = max(max_rooms, rooms_needed)
+            i += 1
+        else:
+            rooms_needed -= 1
+            j += 1
+    
+    return max_rooms
+
+intervals = [[0, 30], [5, 10], [15, 20]]
+print(min_meeting_rooms(intervals))  # 2</pre>
+    </div>
+
+    <div class="box box-practice">
+      <span class="box-title">✅ Greedy Practice Problems</span>
+      <ol>
+        <li>Jump Game (can you reach last index?)</li>
+        <li>Gas Station (circular tour problem)</li>
+        <li>Minimum platforms needed for trains</li>
+        <li>Assign cookies to children</li>
+        <li>Non-overlapping intervals</li>
+        <li>Partition labels</li>
+      </ol>
+    </div>
+
+    <!-- Part 5: Divide and Conquer -->
+    <h2><span class="icon">✂️</span>Part 5: Divide and Conquer</h2>
+
+    <h3>Divide and Conquer Strategy</h3>
+    <div class="box box-example">
+      <span class="box-title">💡 Three Steps</span>
+      <ol>
+        <li><strong>Divide:</strong> Break problem into smaller subproblems</li>
+        <li><strong>Conquer:</strong> Solve subproblems recursively</li>
+        <li><strong>Combine:</strong> Merge solutions to solve original problem</li>
+      </ol>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Maximum Subarray (Kadane's)</span>
+      <pre>def max_subarray(nums):
+    """Maximum sum of contiguous subarray - O(n)"""
+    max_sum = current_sum = nums[0]
+    
+    for num in nums[1:]:
+        current_sum = max(num, current_sum + num)
+        max_sum = max(max_sum, current_sum)
+    
+    return max_sum
+
+# Divide and Conquer approach
+def max_subarray_dc(nums, left=0, right=None):
+    """Divide and conquer - O(n log n)"""
+    if right is None:
+        right = len(nums) - 1
+    
+    if left == right:
+        return nums[left]
+    
+    mid = (left + right) // 2
+    
+    # Max in left half
+    left_max = max_subarray_dc(nums, left, mid)
+    
+    # Max in right half
+    right_max = max_subarray_dc(nums, mid + 1, right)
+    
+    # Max crossing middle
+    left_sum = float('-inf')
+    temp = 0
+    for i in range(mid, left - 1, -1):
+        temp += nums[i]
+        left_sum = max(left_sum, temp)
+    
+    right_sum = float('-inf')
+    temp = 0
+    for i in range(mid + 1, right + 1):
+        temp += nums[i]
+        right_sum = max(right_sum, temp)
+    
+    cross_max = left_sum + right_sum
+    
+    return max(left_max, right_max, cross_max)
+
+nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]
+print(max_subarray(nums))     # 6 ([4,-1,2,1])
+print(max_subarray_dc(nums))  # 6</pre>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Closest Pair of Points</span>
+      <pre>import math
+
+def closest_pair(points):
+    """Find closest pair of points - O(n log n)"""
+    def distance(p1, p2):
+        return math.sqrt((p1[0] - p2[0])**2 + (p1[1] - p2[1])**2)
+    
+    def brute_force(points):
+        min_dist = float('inf')
+        n = len(points)
+        for i in range(n):
+            for j in range(i + 1, n):
+                min_dist = min(min_dist, distance(points[i], points[j]))
+        return min_dist
+    
+    def strip_closest(strip, d):
+        min_dist = d
+        strip.sort(key=lambda p: p[1])
+        
+        for i in range(len(strip)):
+            j = i + 1
+            while j < len(strip) and (strip[j][1] - strip[i][1]) < min_dist:
+                min_dist = min(min_dist, distance(strip[i], strip[j]))
+                j += 1
+        
+        return min_dist
+    
+    def closest_recursive(px, py):
+        n = len(px)
+        
+        if n <= 3:
+            return brute_force(px)
+        
+        mid = n // 2
+        midpoint = px[mid]
+        
+        pyl = [p for p in py if p[0] <= midpoint[0]]
+        pyr = [p for p in py if p[0] > midpoint[0]]
+        
+        dl = closest_recursive(px[:mid], pyl)
+        dr = closest_recursive(px[mid:], pyr)
+        
+        d = min(dl, dr)
+        
+        strip = [p for p in py if abs(p[0] - midpoint[0]) < d]
+        
+        return min(d, strip_closest(strip, d))
+    
+    px = sorted(points, key=lambda p: p[0])
+    py = sorted(points, key=lambda p: p[1])
+    
+    return closest_recursive(px, py)
+
+points = [(2, 3), (12, 30), (40, 50), (5, 1), (12, 10), (3, 4)]
+print(closest_pair(points))  # Distance between closest pair</pre>
+    </div>
+
+    <!-- Part 6: Backtracking -->
+    <h2><span class="icon">🔙</span>Part 6: Backtracking</h2>
+
+    <h3>What is Backtracking?</h3>
+    <p>
+      Backtracking is a technique for solving problems by trying out different solutions and abandoning those that fail to satisfy constraints.
+    </p>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 N-Queens Problem</span>
+      <pre>def solve_n_queens(n):
+    """Place n queens on n×n board - exponential time"""
+    def is_safe(board, row, col):
+        # Check column
+        for i in range(row):
+            if board[i][col] == 'Q':
+                return False
+        
+        # Check upper left diagonal
+        i, j = row - 1, col - 1
+        while i >= 0 and j >= 0:
+            if board[i][j] == 'Q':
+                return False
+            i -= 1
+            j -= 1
+        
+        # Check upper right diagonal
+        i, j = row - 1, col + 1
+        while i >= 0 and j < n:
+            if board[i][j] == 'Q':
+                return False
+            i -= 1
+            j += 1
+        
+        return True
+    
+    def backtrack(board, row):
+        if row == n:
+            solutions.append([''.join(row) for row in board])
+            return
+        
+        for col in range(n):
+            if is_safe(board, row, col):
+                board[row][col] = 'Q'
+                backtrack(board, row + 1)
+                board[row][col] = '.'  # Backtrack
+    
+    solutions = []
+    board = [['.' for _ in range(n)] for _ in range(n)]
+    backtrack(board, 0)
+    return solutions
+
+solutions = solve_n_queens(4)
+for sol in solutions:
+    for row in sol:
+        print(row)
+    print()</pre>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">🔧 Sudoku Solver</span>
+      <pre>def solve_sudoku(board):
+    """Solve 9x9 Sudoku puzzle"""
+    def is_valid(board, row, col, num):
+        # Check row
+        if num in board[row]:
+            return False
+        
+        # Check column
+        if num in [board[i][col] for i in range(9)]:
+            return False
+        
+        # Check 3x3 box
+        start_row, start_col = 3 * (row // 3), 3 * (col // 3)
+        for i in range(start_row, start_row + 3):
+            for j in range(start_col, start_col + 3):
+                if board[i][j] == num:
+                    return False
+        
+        return True
+    
+    def backtrack():
+        for row in range(9):
+            for col in range(9):
+                if board[row][col] == '.':
+                    for num in '123456789':
+                        if is_valid(board, row, col, num):
+                            board[row][col] = num
+                            
+                            if backtrack():
+                                return True
+                            
+                            board[row][col] = '.'  # Backtrack
+                    
+                    return False
+        return True
+    
+    backtrack()
+    return board
+
+# Example usage
+board = [
+    ["5","3",".",".","7",".",".",".","."],
+    ["6",".",".","1","9","5",".",".","."],
+    [".","9","8",".",".",".",".","6","."],
+    ["8",".",".",".","6",".",".",".","3"],
+    ["4",".",".","8",".","3",".",".","1"],
+    ["7",".",".",".","2",".",".",".","6"],
+    [".","6",".",".",".",".","2","8","."],
+    [".",".",".","4","1","9",".",".","5"],
+    [".",".",".",".","8",".",".","7","9"]
+]
+solve_sudoku(board)</pre>
+    </div>
+
+    <div class="box box-practice">
+      <span class="box-title">✅ Backtracking Practice Problems</span>
+      <ol>
+        <li>Generate all permutations of array</li>
+        <li>Generate all subsets (power set)</li>
+        <li>Combination sum</li>
+        <li>Letter combinations of phone number</li>
+        <li>Palindrome partitioning</li>
+        <li>Word search in 2D grid</li>
+        <li>Rat in a maze</li>
+      </ol>
+    </div>
+
+    <!-- Algorithm Summary -->
+    <h2><span class="icon">📚</span>Module 5 Summary & Quick Reference</h2>
+
+    <div class="summary-box">
+      <h3>Algorithm Categories Quick Guide</h3>
+      
+      <h4>When to Use Which Algorithm?</h4>
+      <table>
+        <tr>
+          <th>Problem Type</th>
+          <th>Algorithm</th>
+          <th>Example</th>
+        </tr>
+        <tr>
+          <td>Find in sorted data</td>
+          <td>Binary Search</td>
+          <td>Dictionary lookup</td>
+        </tr>
+        <tr>
+          <td>Organize data</td>
+          <td>Sorting</td>
+          <td>Alphabetize names</td>
+        </tr>
+        <tr>
+          <td>Overlapping subproblems</td>
+          <td>Dynamic Programming</td>
+          <td>Fibonacci, knapsack</td>
+        </tr>
+        <tr>
+          <td>Optimal choice at each step</td>
+          <td>Greedy</td>
+          <td>Activity selection</td>
+        </tr>
+        <tr>
+          <td>Break into subproblems</td>
+          <td>Divide & Conquer</td>
+          <td>Merge sort, closest pair</td>
+        </tr>
+        <tr>
+          <td>Try all possibilities</td>
+          <td>Backtracking</td>
+          <td>N-Queens, Sudoku</td>
+        </tr>
+      </table>
+
+      <h4>Complexity Cheat Sheet</h4>
+      <pre>O(1)       - Constant       - Hash table lookup
+O(log n)   - Logarithmic   - Binary search
+O(n)       - Linear        - Linear search
+O(n log n) - Linearithmic  - Merge sort, quick sort
+O(n²)      - Quadratic     - Bubble sort, nested loops
+O(2^n)     - Exponential   - Naive fibonacci
+O(n!)      - Factorial     - Permutations</pre>
+    </div>
+
+    <!-- Comprehensive Practice -->
+    <h2><span class="icon">🎯</span>Comprehensive Practice Problems</h2>
+
+    <div class="box box-practice">
+      <span class="box-title">Level 1: Foundation</span>
+      <ol>
+        <li>Implement all sorting algorithms from scratch</li>
+        <li>Binary search in rotated array</li>
+        <li>Fibonacci with all three approaches</li>
+        <li>Activity selection greedy algorithm</li>
+        <li>Generate all permutations using backtracking</li>
+      </ol>
+    </div>
+
+    <div class="box box-practice">
+      <span class="box-title">Level 2: Integration</span>
+      <ol>
+        <li>Longest palindromic substring (DP)</li>
+        <li>Merge k sorted lists (divide & conquer + heap)</li>
+        <li>Job scheduling with deadlines</li>
+        <li>Matrix chain multiplication (DP)</li>
+        <li>Find median in data stream</li>
+      </ol>
+    </div>
+
+    <div class="box box-practice">
+      <span class="box-title">Level 3: Advanced Challenges</span>
+      <ol>
+        <li>Traveling Salesman Problem (DP)</li>
+        <li>Edit distance with backtracking to show edits</li>
+        <li>Optimal binary search tree</li>
+        <li>Maximum flow (Ford-Fulkerson)</li>
+        <li>Longest increasing path in matrix</li>
+      </ol>
+    </div>
+
+    <div class="box box-practice">
+      <span class="box-title">🏆 Capstone Project: Algorithm Visualizer</span>
+      <p>Build an interactive algorithm visualization tool:</p>
+      
+      <h4>Core Features:</h4>
+      <ol>
+        <li><strong>Sorting Visualizer:</strong> Animate bubble, merge, quick sort</li>
+        <li><strong>Search Visualizer:</strong> Show binary search steps</li>
+        <li><strong>DP Visualizer:</strong> Display DP table building for problems</li>
+        <li><strong>Graph Algorithms:</strong> Visualize BFS, DFS, Dijkstra's</li>
+        <li><strong>Backtracking:</strong> Animate N-Queens solution</li>
+        <li><strong>Performance Comparison:</strong> Compare algorithms side by side</li>
+      </ol>
+      
+      <h4>Requirements:</h4>
+      <ul>
+        <li>Input custom arrays/graphs</li>
+        <li>Step-by-step execution control</li>
+        <li>Highlight comparisons and swaps</li>
+        <li>Display complexity metrics</li>
+        <li>Export visualization as images/video</li>
+        <li>Educational mode with explanations</li>
+      </ul>
+      
+      <p><strong>Technologies:</strong> Python + Pygame/Tkinter for GUI, or web-based with HTML/CSS/JS</p>
+    </div>
+
+    <!-- Study Tips -->
+    <h2><span class="icon">💡</span>Study Tips for Module 5</h2>
+
+    <div class="box">
+      <span class="box-title">Mastering Algorithms</span>
+      <ol>
+        <li><strong>Understand, Don't Memorize:</strong> Focus on the logic and strategy</li>
+        <li><strong>Trace on Paper:</strong> Step through algorithms with small examples</li>
+        <li><strong>Implement from Scratch:</strong> Code each algorithm multiple times</li>
+        <li><strong>Analyze Complexity:</strong> Always determine time and space complexity</li>
+        <li><strong>Recognize Patterns:</strong> Many problems use similar techniques</li>
+        <li><strong>Practice Daily:</strong> Solve 1-2 problems every day</li>
+        <li><strong>Learn Variations:</strong> Understand how to modify algorithms</li>
+        <li><strong>Debug Systematically:</strong> Use print statements and debuggers</li>
+      </ol>
+    </div>
+
+    <div class="box box-remember">
+      <span class="box-title">🎯 Problem-Solving Framework</span>
+      <ol>
+        <li><strong>Understand:</strong> Read problem carefully, ask clarifying questions</li>
+        <li><strong>Examples:</strong> Work through small examples by hand</li>
+        <li><strong>Approach:</strong> Which algorithm category fits? (DP, greedy, etc.)</li>
+        <li><strong>Pseudocode:</strong> Write high-level solution first</li>
+        <li><strong>Code:</strong> Implement with clear variable names</li>
+        <li><strong>Test:</strong> Try edge cases (empty, single element, duplicates)</li>
+        <li><strong>Optimize:</strong> Can you improve time or space complexity?</li>
+        <li><strong>Review:</strong> Could you solve it differently?</li>
+      </ol>
+    </div>
+
+    <div class="box box-warning">
+      <span class="box-title">⚠️ Common Mistakes to Avoid</span>
+      <ul>
+        <li>❌ Not considering edge cases (empty input, single element)</li>
+        <li>❌ Off-by-one errors in loops and indices</li>
+        <li>❌ Forgetting to handle duplicates</li>
+        <li>❌ Not validating input</li>
+        <li>❌ Inefficient algorithms for large inputs</li>
+        <li>❌ Modifying input when you shouldn't</li>
+        <li>❌ Integer overflow in calculations</li>
+        <li>❌ Not testing with negative numbers</li>
+      </ul>
+    </div>
+
+    <!-- Conclusion -->
+    <h2><span class="icon">🎓</span>Conclusion</h2>
+
+    <p>
+      Congratulations on completing Module 5! You've mastered the fundamental algorithms that power modern software. These techniques are essential for technical interviews, competitive programming, and building efficient systems.
+    </p>
+
+    <div class="box">
+      <span class="box-title">🚀 You're Now Ready For:</span>
+      <ul>
+        <li>✅ <strong>Module 6:</strong> Problem-Solving Patterns and Interview Preparation</li>
+        <li>✅ Technical interviews at FAANG companies</li>
+        <li>✅ Competitive programming contests</li>
+        <li>✅ Algorithm design and optimization</li>
+        <li>✅ Research and advanced topics</li>
+      </ul>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-title">💭 Final Thoughts</span>
+      <p><strong>Practice is Everything:</strong> Algorithms are like playing an instrument - you need consistent practice to master them. Solve problems daily, even if just for 30 minutes.</p>
+      <p><strong>Understand Trade-offs:</strong> There's rarely one "best" algorithm. Learn to choose based on constraints: time, space, data characteristics.</p>
+      <p><strong>Build Intuition:</strong> With practice, you'll recognize patterns instantly. "This looks like DP," "This needs binary search," etc.</p>
+      <p><strong>Never Stop Learning:</strong> Algorithms are constantly evolving. Stay curious and keep exploring new techniques.</p>
+    </div>
+
+    <div class="box">
+      <span class="box-title">📌 Resources for Continued Learning</span>
+      <ul>
+        <li><strong>LeetCode:</strong> 2000+ problems with company tags</li>
+        <li><strong>HackerRank:</strong> Interview preparation kits</li>
+        <li><strong>Codeforces:</strong> Competitive programming</li>
+        <li><strong>GeeksforGeeks:</strong> Detailed explanations</li>
+        <li><strong>CLRS:</strong> Introduction to Algorithms (textbook)</li>
+        <li><strong>Princeton Algorithms:</strong> Free online course</li>
+      </ul>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; padding: 20px; border-top: 2px solid #2c3e50;">
+      <p style="font-size: 14pt; color: #1a5490; font-weight: bold;">
+        "An algorithm must be seen to be believed." - Donald Knuth
+      </p>
+      <p style="font-size: 12pt; color: #566573; margin-top: 20px;">
+        <strong>Keep Solving, Keep Optimizing! ⚡🚀💻</strong>
+      </p>
+    </div>
+
+</body>
+</html>
