@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Linux File Ownership Model: User, Group, Others</title>
+  <style>
+    body { font-family: monospace; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.7; color: #222; }
+    h1, h2, h3 { font-family: sans-serif; border-bottom: 1px solid #ccc; padding-bottom: 0.3rem; }
+    pre { background: #f4f4f4; border: 1px solid #ccc; padding: 1rem; overflow-x: auto; }
+    code { background: #f4f4f4; padding: 0.1rem 0.3rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    th, td { border: 1px solid #bbb; padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: #eee; }
+    nav ol { line-height: 2; }
+    section { margin-bottom: 3rem; }
+    article { margin-bottom: 2rem; }
+    .note { border-left: 4px solid #888; padding: 0.5rem 1rem; background: #fafafa; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>The Linux File Ownership Model: User, Group, Others</h1>
+  <p>Technical reference for backend engineers preparing for server deployment.</p>
+  <p><strong>Audience:</strong> Backend engineers | <strong>Scope:</strong> Linux permissions fundamentals, practical deployment usage</p>
+</header>
+
+<nav>
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#introduction">Introduction to Linux Ownership</a></li>
+    <li><a href="#identity-layers">The Three Identity Layers</a></li>
+    <li><a href="#ls-output">Understanding <code>ls -l</code> Output</a></li>
+    <li><a href="#permission-symbols">Permission Symbols: r, w, x</a></li>
+    <li><a href="#numeric-permissions">Numeric Permissions</a></li>
+    <li><a href="#real-world">Real-World Example: Django + Nginx Deployment</a></li>
+    <li><a href="#commands">Commands: chown, chmod, groupadd, usermod</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<section id="introduction">
+  <h2>1. Introduction to Linux Ownership</h2>
+  <article>
+    <p>
+      Every file and directory on a Linux system has an associated <strong>owner</strong> and a
+      <strong>group</strong>. The kernel enforces access control by comparing the identity of the
+      process attempting an operation against the ownership metadata stored in the file's inode.
+    </p>
+    <p>
+      Linux uses a Discretionary Access Control (DAC) model. The owner of a file decides what
+      permissions to grant. This is distinct from Mandatory Access Control (MAC) systems such as
+      SELinux or AppArmor, which layer additional policy on top.
+    </p>
+    <p>
+      Understanding ownership is essential for:
+    </p>
+    <ul>
+      <li>Deploying web applications securely (Nginx, Gunicorn, Django)</li>
+      <li>Running system services under dedicated unprivileged users</li>
+      <li>Sharing files between application components</li>
+      <li>Preventing privilege escalation vulnerabilities</li>
+    </ul>
+  </article>
+</section>
+
+<!-- ============================================================ -->
+<section id="identity-layers">
+  <h2>2. The Three Identity Layers</h2>
+  <article>
+    <p>
+      Linux evaluates permission checks in a strict, ordered hierarchy against three identity layers:
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Layer</th>
+          <th>Symbol</th>
+          <th>Description</th>
+          <th>Evaluated When</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>User (Owner)</strong></td>
+          <td><code>u</code></td>
+          <td>The individual user who owns the file.</td>
+          <td>Process UID == file owner UID</td>
+        </tr>
+        <tr>
+          <td><strong>Group</strong></td>
+          <td><code>g</code></td>
+          <td>A named collection of users sharing common access.</td>
+          <td>Process GID (or supplementary GIDs) matches file GID</td>
+        </tr>
+        <tr>
+          <td><strong>Others</strong></td>
+          <td><code>o</code></td>
+          <td>Everyone else — any user not matched by the above.</td>
+          <td>Neither UID nor GID match</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <strong>Important:</strong> The kernel stops at the first matching layer. If you are the file
+      owner, only the <em>user</em> permissions apply — even if group permissions are more
+      permissive. Evaluation does not cascade.
+    </div>
+
+    <h3>Special case: root</h3>
+    <p>
+      The root user (UID 0) bypasses all permission checks for read and write operations. For
+      execute, root can run a file only if at least one execute bit is set anywhere.
+    </p>
+  </article>
+</section>
+
+<!-- ============================================================ -->
+<section id="ls-output">
+  <h2>3. Understanding <code>ls -l</code> Output</h2>
+  <article>
+    <p>Run <code>ls -l</code> in any directory to see the permission string for each entry.</p>
+
+    <pre><code>$ ls -l /var/www/myapp/
+-rwxr-xr--  2  django  webgroup  4096  Jun 12 10:00  manage.py
+drwxr-x---  4  django  webgroup  4096  Jun 12 10:00  myapp/
+-rw-r-----  1  django  webgroup   512  Jun 12 10:00  .env
+</code></pre>
+
+    <p>Breaking down a single line:</p>
+
+    <pre><code>-  rwx  r-x  r--   2   django   webgroup   4096   Jun 12 10:00   manage.py
+^   ^    ^    ^    ^      ^         ^         ^
+|   |    |    |    |      |         |         |
+|   |    |    |    |      |         |         File size (bytes)
+|   |    |    |    |      |         Owning group
+|   |    |    |    |      Owner (user)
+|   |    |    |    Hard link count
+|   |    |    Others permissions
+|   |    Group permissions
+|   User (owner) permissions
+File type: - = regular file, d = directory, l = symlink
+</code></pre>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Field</th>
+          <th>Example</th>
+          <th>Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>File type</td><td><code>-</code></td><td>Regular file</td></tr>
+        <tr><td>File type</td><td><code>d</code></td><td>Directory</td></tr>
+        <tr><td>File type</td><td><code>l</code></td><td>Symbolic link</td></tr>
+        <tr><td>User perms</td><td><code>rwx</code></td><td>Owner can read, write, execute</td></tr>
+        <tr><td>Group perms</td><td><code>r-x</code></td><td>Group can read and execute, not write</td></tr>
+        <tr><td>Others perms</td><td><code>r--</code></td><td>Others can only read</td></tr>
+        <tr><td>Owner</td><td><code>django</code></td><td>Username of the file owner</td></tr>
+        <tr><td>Group</td><td><code>webgroup</code></td><td>Name of the owning group</td></tr>
+      </tbody>
+    </table>
+  </article>
+</section>
+
+<!-- ============================================================ -->
+<section id="permission-symbols">
+  <h2>4. Permission Symbols: r, w, x</h2>
+  <article>
+    <p>
+      Each identity layer (user, group, others) gets three permission bits. Their meaning differs
+      slightly depending on whether the target is a file or a directory.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Symbol</th>
+          <th>Name</th>
+          <th>On a Regular File</th>
+          <th>On a Directory</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>r</code></td>
+          <td>Read</td>
+          <td>Open and read file contents</td>
+          <td>List directory contents (<code>ls</code>)</td>
+        </tr>
+        <tr>
+          <td><code>w</code></td>
+          <td>Write</td>
+          <td>Modify or truncate file contents</td>
+          <td>Create, delete, or rename files within the directory</td>
+        </tr>
+        <tr>
+          <td><code>x</code></td>
+          <td>Execute</td>
+          <td>Run the file as a program</td>
+          <td>Enter the directory (<code>cd</code>), traverse it</td>
+        </tr>
+        <tr>
+          <td><code>-</code></td>
+          <td>None</td>
+          <td colspan="2">Permission not granted</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <strong>Directory note:</strong> To access a file inside a directory, you need <code>x</code>
+      (execute) on every directory in the path, not just the final one. Without <code>x</code>, the
+      directory cannot be traversed even if you know the exact filename.
+    </div>
+
+    <h3>Special permission bits</h3>
+    <table>
+      <thead>
+        <tr><th>Bit</th><th>Name</th><th>Effect on Files</th><th>Effect on Directories</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>s</code> (on user)</td>
+          <td>setuid</td>
+          <td>Runs with the file owner's UID (e.g., <code>/usr/bin/passwd</code>)</td>
+          <td>No effect</td>
+        </tr>
+        <tr>
+          <td><code>s</code> (on group)</td>
+          <td>setgid</td>
+          <td>Runs with the file's GID</td>
+          <td>New files inherit the directory's group instead of the creator's primary group</td>
+        </tr>
+        <tr>
+          <td><code>t</code></td>
+          <td>sticky bit</td>
+          <td>No effect (historically)</td>
+          <td>Only the file owner or root can delete/rename files within (e.g., <code>/tmp</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </article>
+</section>
+
+<!-- ============================================================ -->
+<section id="numeric-permissions">
+  <h2>5. Numeric (Octal) Permissions</h2>
+  <article>
+    <p>
+      Permissions can be expressed as a three-digit octal number. Each digit corresponds to one
+      identity layer (user, group, others). Each bit within a digit maps to r, w, x.
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Bit</th><th>Symbol</th><th>Octal Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Read</td><td><code>r</code></td><td>4</td></tr>
+        <tr><td>Write</td><td><code>w</code></td><td>2</td></tr>
+        <tr><td>Execute</td><td><code>x</code></td><td>1</td></tr>
+        <tr><td>None</td><td><code>-</code></td><td>0</td></tr>
+      </tbody>
+    </table>
+
+    <p>Add the values together for each layer. Example: <code>rwx</code> = 4+2+1 = <strong>7</strong>, <code>r-x</code> = 4+0+1 = <strong>5</strong>, <code>r--</code> = 4+0+0 = <strong>4</strong>.</p>
+
+    <h3>Common permission sets</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Octal</th>
+          <th>Symbolic</th>
+          <th>User</th>
+          <th>Group</th>
+          <th>Others</th>
+          <th>Typical Use Case</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>777</code></td>
+          <td><code>rwxrwxrwx</code></td>
+          <td>rwx</td><td>rwx</td><td>rwx</td>
+          <td>Fully open. Avoid in production. Useful only in isolated temp environments.</td>
+        </tr>
+        <tr>
+          <td><code>755</code></td>
+          <td><code>rwxr-xr-x</code></td>
+          <td>rwx</td><td>r-x</td><td>r-x</td>
+          <td>Public executables and web-served directories. Owner can write; everyone can read/execute.</td>
+        </tr>
+        <tr>
+          <td><code>750</code></td>
+          <td><code>rwxr-x---</code></td>
+          <td>rwx</td><td>r-x</td><td>---</td>
+          <td>Application directories shared with a service group (e.g., Nginx reading Django files). Others have no access.</td>
+        </tr>
+        <tr>
+          <td><code>640</code></td>
+          <td><code>rw-r-----</code></td>
+          <td>rw-</td><td>r--</td><td>---</td>
+          <td>Config and secret files (e.g., <code>.env</code>, private keys). Owner writes; group reads; others blocked.</td>
+        </tr>
+        <tr>
+          <td><code>600</code></td>
+          <td><code>rw-------</code></td>
+          <td>rw-</td><td>---</td><td>---</td>
+          <td>Highly sensitive files: SSH private keys, credential stores. Only the owner can access.</td>
+        </tr>
+        <tr>
+          <td><code>644</code></td>
+          <td><code>rw-r--r--</code></td>
+          <td>rw-</td><td>r--</td><td>r--</td>
+          <td>Public static files, HTML, CSS. Owner can edit; everyone can read.</td>
+        </tr>
+      </tbody>
+    </table>
+  </article>
+</section>
+
+<!-- ============================================================ -->
+<section id="real-world">
+  <h2>6. Real-World Example: Django + Nginx Deployment</h2>
+  <article>
+    <p>
+      A common production setup runs Django under Gunicorn as the <code>django</code> user, and
+      Nginx as the <code>www-data</code> user. Both need controlled access to the application
+      directory without running as root.
+    </p>
+
+    <h3>Objective</h3>
+    <ul>
+      <li><code>django</code> user owns and writes the application files.</li>
+      <li><code>webgroup</code> group includes both <code>django</code> and <code>www-data</code>.</li>
+      <li>Nginx can read static files and the socket; it cannot write application code.</li>
+      <li>No other users can access the application at all.</li>
+    </ul>
+
+    <h3>Recommended ownership and permissions</h3>
+
+    <pre><code># Application root directory
+/var/www/myapp/            owner: django    group: webgroup    mode: 750  (rwxr-x---)
+
+# Python source files
+/var/www/myapp/myapp/      owner: django    group: webgroup    mode: 750
+/var/www/myapp/manage.py   owner: django    group: webgroup    mode: 750
+
+# Environment / secrets
+/var/www/myapp/.env        owner: django    group: webgroup    mode: 640  (rw-r-----)
+
+# Static files served directly by Nginx
+/var/www/myapp/static/     owner: django    group: webgroup    mode: 755  (rwxr-xr-x)
+
+# Media uploads directory (Gunicorn writes, Nginx reads)
+/var/www/myapp/media/      owner: django    group: webgroup    mode: 775  (rwxrwxr-x)
+
+# Gunicorn Unix socket (Nginx reads to proxy)
+/run/gunicorn.sock         owner: django    group: webgroup    mode: 660  (rw-rw----)
+</code></pre>
+
+    <div class="note">
+      <strong>Why 750 for the app root?</strong> Others (any user not in <code>webgroup</code>)
+      get no access at all. This prevents any other process or user on the server from reading
+      your source code or configuration.
+    </div>
+
+    <h3>Setup commands for this scenario</h3>
+
+    <pre><code># 1. Create dedicated group
+groupadd webgroup
+
+# 2. Create application user (no login shell, no home dir)
+useradd --system --no-create-home --shell /usr/sbin/nologin django
+
+# 3. Add www-data (Nginx) to the shared group
+usermod -aG webgroup www-data
+
+# 4. Add django user to the group as well
+usermod -aG webgroup django
+
+# 5. Set ownership on the entire app directory
+chown -R django:webgroup /var/www/myapp/
+
+# 6. Set directory permissions
+find /var/www/myapp/ -type d -exec chmod 750 {} \;
+
+# 7. Set file permissions
+find /var/www/myapp/ -type f -exec chmod 640 {} \;
+
+# 8. Make manage.py and WSGI entry point executable by owner
+chmod 750 /var/www/myapp/manage.py
+chmod 750 /var/www/myapp/myapp/wsgi.py
+
+# 9. Static files: Nginx must be able to read without group help
+chmod -R 755 /var/www/myapp/static/
+
+# 10. Media: both django (gunicorn) and www-data (nginx) need write
+chmod -R 775 /var/www/myapp/media/
+
+# 11. Protect .env
+chmod 640 /var/www/myapp/.env
+</code></pre>
+  </article>
+</section>
+
+<!-- ============================================================ -->
+<section id="commands">
+  <h2>7. Command Reference</h2>
+
+  <article>
+    <h3>chown — Change file owner and/or group</h3>
+    <p>Syntax: <code>chown [OPTIONS] owner[:group] file...</code></p>
+
+    <pre><code># Change owner to 'django'
+chown django manage.py
+
+# Change owner and group
+chown django:webgroup manage.py
+
+# Change group only (note the leading colon)
+chown :webgroup manage.py
+
+# Recursive: apply to all files and subdirectories
+chown -R django:webgroup /var/www/myapp/
+
+# Change only if current owner matches (safer in scripts)
+chown --from=root django:webgroup /var/www/myapp/somefile
+</code></pre>
+  </article>
+
+  <article>
+    <h3>chmod — Change file mode (permissions)</h3>
+    <p>Accepts octal notation or symbolic notation.</p>
+
+    <pre><code># Octal: set exact permissions
+chmod 750 /var/www/myapp/
+chmod 640 /var/www/myapp/.env
+chmod 755 /var/www/myapp/static/
+
+# Recursive
+chmod -R 750 /var/www/myapp/
+
+# Symbolic notation: add, remove, or set specific bits
+chmod u+x manage.py          # Add execute for owner
+chmod g-w /var/www/myapp/    # Remove write from group
+chmod o= /var/www/myapp/     # Remove ALL permissions from others
+chmod a+r README.md          # Add read for all (u, g, o)
+chmod u=rw,g=r,o= .env       # Set exact symbolic permissions
+
+# Apply different modes to files vs directories (find + chmod)
+find /var/www/myapp/ -type f -exec chmod 640 {} \;
+find /var/www/myapp/ -type d -exec chmod 750 {} \;
+</code></pre>
+  </article>
+
+  <article>
+    <h3>groupadd — Create a new group</h3>
+
+    <pre><code># Create a standard group
+groupadd webgroup
+
+# Create a system group (GID in system range, no home dir)
+groupadd --system webgroup
+
+# Create a group with a specific GID
+groupadd --gid 1050 webgroup
+
+# Verify the group was created
+getent group webgroup
+</code></pre>
+  </article>
+
+  <article>
+    <h3>usermod — Modify an existing user account</h3>
+
+    <pre><code># Add user to a supplementary group (keeps existing groups)
+usermod -aG webgroup www-data
+
+# WARNING: omitting -a REPLACES all supplementary groups
+# usermod -G webgroup www-data   ← dangerous, do not use without -a
+
+# Add multiple groups at once
+usermod -aG webgroup,docker www-data
+
+# Change a user's primary group
+usermod -g webgroup django
+
+# Lock a user account (disable login)
+usermod --lock django
+
+# Change user's login shell
+usermod --shell /usr/sbin/nologin django
+
+# Verify group membership
+id www-data
+groups www-data
+</code></pre>
+
+    <div class="note">
+      <strong>Note:</strong> After adding a user to a group with <code>usermod -aG</code>, the
+      change takes effect at next login. For a running process (like Nginx), you must restart the
+      service: <code>systemctl restart nginx</code>.
+    </div>
+  </article>
+
+  <article>
+    <h3>Verification commands</h3>
+    <pre><code># Show ownership and permissions of files
+ls -l /var/www/myapp/
+
+# Show all groups a user belongs to
+id django
+id www-data
+
+# Show numeric UID/GID
+id -u django
+id -g django
+
+# Show all supplementary groups
+id -G django
+
+# Show group file entry
+getent group webgroup
+
+# Show effective permissions for current user on a file (requires util-linux)
+namei -l /var/www/myapp/.env
+</code></pre>
+  </article>
+</section>
+
+<footer>
+  <hr />
+  <p>
+    <strong>Summary:</strong> The Linux file ownership model enforces access through three ordered
+    identity layers — User, Group, and Others — each assigned read, write, and execute bits.
+    For production deployments, assign a dedicated application user and a shared service group,
+    use restrictive permissions (750/640) to exclude untrusted processes, and never run application
+    services as root.
+  </p>
+</footer>
+
+</body>
+</html>
